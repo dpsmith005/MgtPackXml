@@ -1,0 +1,666 @@
+<ManagementPack ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="2.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<Manifest>
+		<Identity>
+			<ID>Community.PowerShellMonitoring0</ID>
+			<Version>1.1.1.10</Version>
+		</Identity>
+		<Name>Community.PowerShellMonitoring0</Name>
+		<References>
+			<Reference Alias="MST">
+				<ID>Microsoft.SystemCenter.TaskTemplates</ID>
+				<Version>10.19.10050.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Windows">
+				<ID>Microsoft.Windows.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="System">
+				<ID>System.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Health">
+				<ID>System.Health.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SC">
+				<ID>Microsoft.SystemCenter.Library</ID>
+				<Version>7.0.8437.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="CommunityPowerShellMonitoring">
+				<ID>Community.PowerShellMonitoring</ID>
+				<Version>1.1.1.2</Version>
+				<PublicKeyToken>3aa540324b898d3c</PublicKeyToken>
+			</Reference>
+		</References>
+	</Manifest>
+	<TypeDefinitions>
+		<ModuleTypes>
+			<WriteActionModuleType ID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript" Accessibility="Public" Batching="false">
+				<Configuration>
+					<xsd:element name="ScriptName" type="xsd:string" minOccurs="1" maxOccurs="1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element name="Arguments" type="xsd:string" minOccurs="1" maxOccurs="1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element name="ScriptBody" type="xsd:string" minOccurs="1" maxOccurs="1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element name="TimeoutSeconds" type="xsd:integer" minOccurs="1" maxOccurs="1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="Arguments" Selector="$Config/Arguments$" ParameterType="string" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<WriteAction ID="ExecuteScript" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+								<ScriptName>$Config/ScriptName$</ScriptName>
+								<ScriptBody>$Config/ScriptBody$</ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>Arguments</Name>
+										<Value>$Config/Arguments$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="ExecuteScript" />
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<InputType>System!System.BaseData</InputType>
+			</WriteActionModuleType>
+		</ModuleTypes>
+		<MonitorTypes>
+			<UnitMonitorType ID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" Accessibility="Public">
+				<MonitorTypeStates>
+					<MonitorTypeState ID="Healthy" NoDetection="false" />
+					<MonitorTypeState ID="Unhealthy" NoDetection="false" />
+				</MonitorTypeStates>
+				<Configuration>
+					<IncludeSchemaTypes>
+						<SchemaType>System!System.ExpressionEvaluatorSchema</SchemaType>
+					</IncludeSchemaTypes>
+					<xsd:element name="IntervalSeconds" type="xsd:int" minOccurs="1" maxOccurs="1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element minOccurs="1" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element minOccurs="1" name="ScriptName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element minOccurs="1" name="ScriptBody" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element minOccurs="0" name="Arguments" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element minOccurs="1" name="UnhealthyExpression" type="ExpressionType" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+					<xsd:element minOccurs="1" name="HealthyExpression" type="ExpressionType" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="Arguments" Selector="$Config/Arguments$" ParameterType="string" />
+				</OverrideableParameters>
+				<MonitorImplementation>
+					<MemberModules>
+						<DataSource ID="Timer" TypeID="System!System.SimpleScheduler">
+							<IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+							<SyncTime>$Config/SyncTime$</SyncTime>
+						</DataSource>
+						<ProbeAction ID="Probe" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+							<ScriptName>$Config/ScriptName$</ScriptName>
+							<ScriptBody>$Config/ScriptBody$</ScriptBody>
+							<Parameters>
+								<Parameter>
+									<Name>Arguments</Name>
+									<Value>$Config/Arguments$</Value>
+								</Parameter>
+							</Parameters>
+							<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+						</ProbeAction>
+						<ConditionDetection ID="HealthyFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>$Config/HealthyExpression$</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="UnhealthyFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>$Config/UnhealthyExpression$</Expression>
+						</ConditionDetection>
+					</MemberModules>
+					<RegularDetections>
+						<RegularDetection MonitorTypeStateID="Healthy">
+							<Node ID="HealthyFilter">
+								<Node ID="Probe">
+									<Node ID="Timer" />
+								</Node>
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="Unhealthy">
+							<Node ID="UnhealthyFilter">
+								<Node ID="Probe">
+									<Node ID="Timer" />
+								</Node>
+							</Node>
+						</RegularDetection>
+					</RegularDetections>
+				</MonitorImplementation>
+			</UnitMonitorType>
+		</MonitorTypes>
+	</TypeDefinitions>
+	<Monitoring>
+		<Tasks>
+			<Task ID="ConsoleTaskGeneratedByUId19fb76817574110b8aa6d9e26f5d108" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" Timeout="300" Remotable="true" CanSuspend="false" CanCancel="false">
+				<Category>Custom</Category>
+				<WriteAction ID="PA" TypeID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript">
+					<ScriptName>MyScript.ps1</ScriptName>
+					<Arguments>var1,var2,var3,4</Arguments>
+					<ScriptBody># Any Arguments specified will be sent to the script as a single string.
+# If you need to send multiple values, delimit them with a space, semicolon or other separator and then use split.
+param([string]$Arguments)
+$ar = $Arguments -split ","
+"Arg1: $($ar[0])"
+"Arg2: $($ar[1])"
+"Arg3: $($ar[2])"
+"Arg4: $($ar[3])"
+hostname
+$env:username
+$test='&lt;Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"' + "`r`n"
+$test+='xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"' + "`r`n"
+$test+='        x:Name="Window"' + "`r`n"
+$test+='Width = "200" Height = "200"&gt;' + "`r`n" 
+$test+='    &lt;Grid x:Name="Grid"&gt;' + "`r`n"
+$test+='        &lt;Grid.RowDefinitions&gt;' + "`r`n"
+$test+='            &lt;RowDefinition Height="Auto"/&gt;' + "`r`n"
+$test+='            &lt;RowDefinition Height="Auto"/&gt;' + "`r`n"
+$test+='        &lt;/Grid.RowDefinitions&gt;' + "`r`n"
+$test+='        &lt;Grid.ColumnDefinitions&gt;' + "`r`n"
+$test+='            &lt;ColumnDefinition Width="Auto"/&gt;' + "`r`n"
+$test+='            &lt;ColumnDefinition Width="Auto"/&gt;' + "`r`n"
+$test+='        &lt;/Grid.ColumnDefinitions&gt;' + "`r`n"
+$test+='        &lt;TextBox x:Name = "PathTextBox"' + "`r`n"
+$test+='            Width="150"' + "`r`n"
+$test+='            Grid.Column="0"' + "`r`n"
+$test+='            Grid.Row="0"' + "`r`n"
+$test+='        /&gt;' + "`r`n"
+$test+='        &lt;ComboBox' + "`r`n"
+$test+='            HorizontalAlignment="Left"' + "`r`n"
+$test+='            Margin="10,10,0,0"' + "`r`n"
+$test+='            VerticalAlignment="Top"' + "`r`n"
+$test+='            Grid.Column="0"' + "`r`n"
+$test+='            Grid.Row="1"' + "`r`n"
+$test+='            Width="120"/&gt;' + "`r`n"
+$test+='        &lt;Button x:Name = "RemoveButton"' + "`r`n"
+$test+='            Content="Remove"' + "`r`n"
+$test+='            Grid.Column="0"' + "`r`n"
+$test+='            Grid.Row="2"' + "`r`n"
+$test+='        /&gt;' + "`r`n"
+$test+='    &lt;/Grid&gt;' + "`r`n"
+$test+='&lt;/Window&gt;' + "`r`n"
+
+[xml]$xaml = [xml]$test
+$xaml
+$reader = (New-Object System.Xml.XmlNodeReader $xaml)
+"Reader: $reader"
+$reader.gettype().Name 
+$reader.Nametable 
+ try{$window = [Windows.Markup.XamlReader]::Load($reader)}
+catch{Write-Output "Unable to load Windows.Markup.XamlReader. Double-check syntax and ensure .net is installed."}
+"Window: $window"
+ try {$window.ShowDialog()}
+catch {Write-Output "Unable to show the window"}  
+</ScriptBody>
+					<TimeoutSeconds>60</TimeoutSeconds>
+				</WriteAction>
+			</Task>
+		</Tasks>
+	</Monitoring>
+	<Templates>
+		<Template ID="Community.PowerShellMonitoring.Template.PowerShellTask.ConsoleTask" Purpose="TaskCreation">
+			<Configuration>
+				<xsd:element name="ID" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="Name" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="Description" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="Target" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="Category" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="LocaleId" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="ScriptName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="Arguments" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="ScriptBody" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+				<xsd:element name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />
+			</Configuration>
+			<References>
+				<Reference ID="Self" />
+			</References>
+			<Implementation>
+				<Monitoring>
+					<Tasks>
+						<Task ID="$TemplateConfig/ID$" Target="$TemplateConfig/Target$" Accessibility="Public">
+							<Category>$TemplateConfig/Category$</Category>
+							<WriteAction ID="PA" TypeID="$Reference/Self$Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript">
+								<ScriptName>$TemplateConfig/ScriptName$</ScriptName>
+								<Arguments>$TemplateConfig/Arguments$</Arguments>
+								<ScriptBody>$TemplateConfig/ScriptBody$</ScriptBody>
+								<TimeoutSeconds>$TemplateConfig/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</Task>
+					</Tasks>
+				</Monitoring>
+				<LanguagePacks>
+					<LanguagePack ID="$TemplateConfig/LocaleId$" IsDefault="true">
+						<DisplayStrings>
+							<DisplayString ElementID="$TemplateConfig/ID$">
+								<Name>$TemplateConfig/Name$</Name>
+								<Description>$TemplateConfig/Description$</Description>
+							</DisplayString>
+						</DisplayStrings>
+					</LanguagePack>
+				</LanguagePacks>
+			</Implementation>
+		</Template>
+	</Templates>
+	<PresentationTypes>
+		<UIPageSets>
+			<UIPageSet ID="Community.PowerShellMonitoring.PageSet.WriteAction.PowerShell" TypeDefinitionID="Windows!Microsoft.Windows.PowerShellWriteAction">
+				<UIPageReferences>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.WriteAction.PowerShell.Script" PageID="Windows!Microsoft.Windows.ScriptPage" Usage="CreationAndUpdate">
+						<Title ID="Microsoft.Windows.ScriptWriteActionPageSet.PageReference1.Title" />
+						<TabName ID="Microsoft.Windows.ScriptWriteActionPageSet.PageReference1.TabName" />
+					</UIPageReference>
+				</UIPageReferences>
+				<OutputTransform>
+					<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+						<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+						<xsl:template match="/">
+							<xsl:copy-of select="/ScriptName" />
+							<xsl:copy-of select="/Arguments" />
+							<xsl:copy-of select="/ScriptBody" />
+							<xsl:copy-of select="/TimeoutSeconds" />
+						</xsl:template>
+					</xsl:stylesheet>
+				</OutputTransform>
+			</UIPageSet>
+			<UIPageSet ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellTask.ConsoleTask" TypeDefinitionID="Community.PowerShellMonitoring.Template.PowerShellTask.ConsoleTask">
+				<UIPageReferences>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellTask.ConsoleTask.General" PageID="MST!Microsoft.SystemCenter.TaskTemplates.TaskGeneralPage" Usage="CreationOnly" />
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellTask.ConsoleTask.Script" PageID="Windows!Microsoft.Windows.ScriptPage" Usage="CreationOnly">
+						<InputParameters>
+							<ScriptName>MyScript.ps1</ScriptName>
+							<ScriptBody># Any Arguments specified will be sent to the script as a single string.
+# If you need to send multiple values, delimit them with a space, semicolon or other separator and then use split.
+param([string]$Arguments)
+
+</ScriptBody>
+						</InputParameters>
+					</UIPageReference>
+				</UIPageReferences>
+				<OutputTransform>
+					<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+						<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+						<xsl:template match="/">
+							<xsl:element name="Configuration">
+								<xsl:copy-of select="/ID" />
+								<xsl:copy-of select="/Name" />
+								<xsl:copy-of select="/Description" />
+								<xsl:copy-of select="/Target" />
+								<xsl:copy-of select="/Category" />
+								<xsl:copy-of select="/LocaleId" />
+								<xsl:copy-of select="/ScriptName" />
+								<xsl:copy-of select="/Arguments" />
+								<xsl:copy-of select="/ScriptBody" />
+								<xsl:copy-of select="/TimeoutSeconds" />
+							</xsl:element>
+						</xsl:template>
+					</xsl:stylesheet>
+				</OutputTransform>
+			</UIPageSet>
+			<UIPageSet ID="Community.PowerShellMonitoring.PageSet.WriteAction.SimplePowerShellScript" TypeDefinitionID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript">
+				<UIPageReferences>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.WriteAction.SimplePowerShellScript.Script" PageID="Windows!Microsoft.Windows.ScriptPage" Usage="CreationAndUpdate">
+						<InputParameters>
+							<ScriptName>MyScript.ps1</ScriptName>
+							<ScriptBody># Any Arguments specified will be sent to the script as a single string.
+# If you need to send multiple values, delimit them with a space, semicolon or other separator and then use split.
+param([string]$Arguments)
+
+</ScriptBody>
+						</InputParameters>
+						<InputTransform>
+							<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+								<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+								<xsl:template match="/">
+									<xsl:copy-of select="/ScriptName" />
+									<xsl:copy-of select="/Arguments" />
+									<xsl:copy-of select="/ScriptBody" />
+									<xsl:copy-of select="/TimeoutSeconds" />
+								</xsl:template>
+							</xsl:stylesheet>
+						</InputTransform>
+						<Title ID="Title" />
+						<TabName ID="TabName" />
+					</UIPageReference>
+				</UIPageReferences>
+				<OutputTransform>
+					<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+						<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+						<xsl:template match="/">
+							<xsl:element name="ScriptName">
+								<xsl:value-of select="/ScriptName[1]" />
+							</xsl:element>
+							<xsl:element name="Arguments">
+								<xsl:value-of select="/Arguments[1]" />
+							</xsl:element>
+							<xsl:element name="ScriptBody">
+								<xsl:value-of select="/ScriptBody[1]" />
+							</xsl:element>
+							<xsl:element name="TimeoutSeconds">
+								<xsl:value-of select="/TimeoutSeconds[1]" />
+							</xsl:element>
+						</xsl:template>
+					</xsl:stylesheet>
+				</OutputTransform>
+			</UIPageSet>
+			<UIPageSet ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState" TypeDefinitionID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service">
+				<UIPageReferences>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.General" PageID="Health!System.Health.MonitorGeneralPage" Usage="CreationAndUpdate" />
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.Schedule.Create" PageID="System!System.SimpleSchedulerPage" Usage="CreationOnly">
+						<InputTransform>
+							<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+								<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+								<xsl:template match="/">
+									<xsl:element name="SimpleReccuringSchedule">
+										<xsl:element name="Interval">
+											<xsl:attribute name="Unit">Minutes</xsl:attribute>2
+                    </xsl:element>
+									</xsl:element>
+								</xsl:template>
+							</xsl:stylesheet>
+						</InputTransform>
+						<Title ID="Microsoft.Windows.ScriptBased.TwoStateMonitorPageSet.Reference2C.Title" />
+						<TabName ID="Microsoft.Windows.ScriptBased.TwoStateMonitorPageSet.Reference2C.TabName" />
+					</UIPageReference>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.Schedule.Update" PageID="System!System.SimpleSchedulerPage" Usage="UpdateOnly">
+						<InputTransform>
+							<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+								<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+								<xsl:template match="/">
+									<xsl:element name="SimpleReccuringSchedule">
+										<xsl:element name="Interval">
+											<xsl:value-of select="/IntervalSeconds" />
+										</xsl:element>
+										<xsl:if test="boolean(string-length(/SyncTime))">
+											<xsl:copy-of select="/SyncTime" />
+										</xsl:if>
+									</xsl:element>
+								</xsl:template>
+							</xsl:stylesheet>
+						</InputTransform>
+						<Title ID="Microsoft.Windows.ScriptBased.TwoStateMonitorPageSet.Reference2U.Title" />
+						<TabName ID="Microsoft.Windows.ScriptBased.TwoStateMonitorPageSet.Reference2U.TabName" />
+					</UIPageReference>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.Script.Service" PageID="Windows!Microsoft.Windows.ScriptPage" Usage="CreationAndUpdate">
+						<InputParameters>
+							<ScriptName>ServiceMonitor.ps1</ScriptName>
+							<ScriptBody># select target of SupportGroup XXX class (IIS Web Server for IISADMIN and IIS Web Site for W3SVC)
+
+# Any Arguments specified will be sent to the script as a single string.
+# If you need to send multiple values, delimit them with a space, semicolon or other separator and then use split.
+param([string]$Arguments)
+
+$ScomAPI = New-Object -comObject "MOM.ScriptAPI"
+$PropertyBag = $ScomAPI.CreatePropertyBag()
+
+# Example of use below, in this case return the length of the string passed in and we'll set health state based on that.
+# Since the health state comparison is string based in this template we'll need to create a state value and return it.
+# Ensure you return a unique value per health state (e.g. a service status), or a unique combination of values.
+
+$PropertyBag.AddValue("Parameter",$Arguments)
+$PropertyBag.AddValue("ParameterLength",$Arguments.length)
+
+$service = $Arguments
+$PropertyBag.AddValue("Service",$service)
+$ScriptName = "ServiceMonitor.ps1"
+$EventId = "1250"
+   
+# Check if service exists
+if (get-service $service -ea 0) {
+	$status = (get-service $service).status
+	#$ScomAPI.LogScriptEvent($ScriptName,$EventID,0,"`nService $service exists.  Status is $status")
+	if ($status -ne "Running") {
+		$ScomAPI.LogScriptEvent($ScriptName,$EventID,0,"`nService $service is not running.  Try to re-start")
+		$PropertyBag.AddValue("State","OverThreshold")
+		# Try to restart service
+		get-service $service | Start-Service
+		$status = (get-service $service).status
+		if ($status -ne "Running") {
+			$ScomAPI.LogScriptEvent($ScriptName,$EventID,0,"`nService $service NOT Re-Started")
+			$PropertyBag.AddValue("State","OverThreshold")
+		} else {
+			$ScomAPI.LogScriptEvent($ScriptName,$EventID,0,"`nService $service Re-Started")
+			$PropertyBag.AddValue("State","UnderThreshold")
+		}
+	} else {
+		$ScomAPI.LogScriptEvent($ScriptName,$EventID,0,"`nService $service is Running")
+		$PropertyBag.AddValue("State","UnderThreshold")
+	}
+} else {
+	$ScomAPI.LogScriptEvent($ScriptName,$EventID,0,"`nService $service dos NOT exist.  Setting value to healthy")
+	$PropertyBag.AddValue("State","UnderThreshold")
+}
+
+# Send output to SCOM
+$PropertyBag</ScriptBody>
+						</InputParameters>
+						<InputTransform>
+							<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+								<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+								<xsl:template match="/">
+									<xsl:copy-of select="/ScriptName" />
+									<xsl:copy-of select="/Arguments" />
+									<xsl:copy-of select="/ScriptBody" />
+									<xsl:copy-of select="/TimeoutSeconds" />
+								</xsl:template>
+							</xsl:stylesheet>
+						</InputTransform>
+						<Title ID="Microsoft.Windows.ScriptBased.TwoStateMonitorPageSet.Reference3.Title" />
+						<TabName ID="Microsoft.Windows.ScriptBased.TwoStateMonitorPageSet.Reference3.TabName" />
+					</UIPageReference>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Service.Page.UnhealthyExpression" PageID="System!System.ExpressionBuilderPage" Usage="CreationAndUpdate">
+						<InputParameters>
+							<DataType>System.PropertyBagData</DataType>
+						</InputParameters>
+						<InputTransform>
+							<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+								<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+								<xsl:template match="/">
+									<xsl:choose>
+										<xsl:when test="count(/UnhealthyExpression) &gt; 0">
+											<xsl:element name="Expression">
+												<xsl:copy-of select="/UnhealthyExpression/*" />
+											</xsl:element>
+										</xsl:when>
+										<xsl:otherwise>
+											<xsl:element name="Expression">
+												<xsl:element name="SimpleExpression">
+													<xsl:element name="ValueExpression">
+														<xsl:element name="XPathQuery">Property[@Name='State']</xsl:element>
+													</xsl:element>
+													<xsl:element name="Operator">Equal</xsl:element>
+													<xsl:element name="ValueExpression">
+														<xsl:element name="Value">OverThreshold</xsl:element>
+													</xsl:element>
+												</xsl:element>
+											</xsl:element>
+										</xsl:otherwise>
+									</xsl:choose>
+								</xsl:template>
+							</xsl:stylesheet>
+						</InputTransform>
+						<Title ID="Title" />
+						<TabName ID="TabName" />
+					</UIPageReference>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Service.Page.HealthyExpression" PageID="System!System.ExpressionBuilderPage" Usage="CreationAndUpdate">
+						<InputParameters>
+							<DataType>System.PropertyBagData</DataType>
+						</InputParameters>
+						<InputTransform>
+							<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+								<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+								<xsl:template match="/">
+									<xsl:choose>
+										<xsl:when test="count(/HealthyExpression) &gt; 0">
+											<xsl:element name="Expression">
+												<xsl:copy-of select="/HealthyExpression/*" />
+											</xsl:element>
+										</xsl:when>
+										<xsl:otherwise>
+											<xsl:element name="Expression">
+												<xsl:element name="SimpleExpression">
+													<xsl:element name="ValueExpression">
+														<xsl:element name="XPathQuery">Property[@Name='State']</xsl:element>
+													</xsl:element>
+													<xsl:element name="Operator">Equal</xsl:element>
+													<xsl:element name="ValueExpression">
+														<xsl:element name="Value">UnderThreshold</xsl:element>
+													</xsl:element>
+												</xsl:element>
+											</xsl:element>
+										</xsl:otherwise>
+									</xsl:choose>
+								</xsl:template>
+							</xsl:stylesheet>
+						</InputTransform>
+						<Title ID="Title" />
+						<TabName ID="TabName" />
+					</UIPageReference>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.StateConfig" PageID="Health!System.Health.OperationalStatesConfigPage" Usage="CreationAndUpdate">
+						<InputParameters>
+							<Healthy>Success</Healthy>
+							<Unhealthy>Warning</Unhealthy>
+						</InputParameters>
+					</UIPageReference>
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.Alert" PageID="Health!System.Health.AlertingPage" Usage="CreationAndUpdate" />
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.Diagnostics" PageID="Health!System.Health.DiagnosticAndRecoveryPage" Usage="UpdateOnly" />
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.ProductKnowledge" PageID="Health!System.Health.ProductKnowledgePage" Usage="UpdateOnly" />
+					<UIPageReference ID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Page.CompanyKnowledge" PageID="Health!System.Health.CompanyKnowledgePage" Usage="UpdateOnly" />
+				</UIPageReferences>
+				<OutputTransform>
+					<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+						<xsl:output method="xml" indent="yes" omit-xml-declaration="yes" />
+						<xsl:template match="/">
+							<xsl:element name="IntervalSeconds">
+								<xsl:variable name="RawInterval" select="/SimpleReccuringSchedule/Interval" />
+								<xsl:variable name="Units" select="/SimpleReccuringSchedule/Interval/@Unit" />
+								<xsl:choose>
+									<xsl:when test="not(boolean($Units)) or $Units='Seconds'">
+										<xsl:value-of select="$RawInterval" />
+									</xsl:when>
+									<xsl:when test="$Units='Minutes'">
+										<xsl:value-of select="$RawInterval*60" />
+									</xsl:when>
+									<xsl:when test="$Units='Hours'">
+										<xsl:value-of select="$RawInterval*3600" />
+									</xsl:when>
+									<xsl:when test="$Units='Days'">
+										<xsl:value-of select="$RawInterval*86400" />
+									</xsl:when>
+								</xsl:choose>
+							</xsl:element>
+							<xsl:element name="SyncTime">
+								<xsl:value-of select="/SimpleReccuringSchedule/SyncTime" />
+							</xsl:element>
+							<xsl:element name="ScriptName">
+								<xsl:value-of select="/ScriptName[1]" />
+							</xsl:element>
+							<xsl:element name="ScriptBody">
+								<xsl:value-of select="/ScriptBody[1]" />
+							</xsl:element>
+							<xsl:element name="Arguments">
+								<xsl:value-of select="/Arguments[1]" />
+							</xsl:element>
+							<xsl:element name="TimeoutSeconds">
+								<xsl:value-of select="/TimeoutSeconds[1]" />
+							</xsl:element>
+							<xsl:element name="UnhealthyExpression">
+								<xsl:copy-of select="/Expression[1]/*" />
+							</xsl:element>
+							<xsl:element name="HealthyExpression">
+								<xsl:copy-of select="/Expression[2]/*" />
+							</xsl:element>
+						</xsl:template>
+					</xsl:stylesheet>
+				</OutputTransform>
+			</UIPageSet>
+		</UIPageSets>
+	</PresentationTypes>
+	<Presentation>
+		<FolderItems>
+			<FolderItem ElementID="Community.PowerShellMonitoring.Template.PowerShellTask.ConsoleTask" ID="Community.PowerShellMonitoring.FolderItem.Template.PowerShellTask.ConsoleTask" Folder="MST!Microsoft.SystemCenter.TaskTemplates.Folder.ConsoleTasks" />
+			<FolderItem ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" ID="Community.PowerShellMonitoring.FolderItem.Template.UnitMonitors.PowerShellTwoState.Scripting.PowerShellBased.Service" Folder="CommunityPowerShellMonitoring!Community.PowerShellMonitoring.Folders.Authoring.Monitors.Scripting.PowerShellBased" />
+		</FolderItems>
+	</Presentation>
+	<LanguagePacks>
+		<LanguagePack ID="ENU" IsDefault="true">
+			<DisplayStrings>
+				<DisplayString ElementID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Service.Page.HealthyExpression" SubElementID="TabName">
+					<Name>Healthy Expression</Name>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Service.Page.HealthyExpression" SubElementID="Title">
+					<Name>Healthy Expression</Name>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Service.Page.UnhealthyExpression" SubElementID="TabName">
+					<Name>Unhealthy Expression</Name>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.PageSet.Template.PowerShellMonitor.TwoState.Service.Page.UnhealthyExpression" SubElementID="Title">
+					<Name>Unhealthy Expression</Name>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.Template.PowerShellTask.ConsoleTask">
+					<Name>Run a PowerShell script (Community)</Name>
+					<Description>This task runs a PowerShell script on the Console.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service">
+					<Name>PowerShell Script Two State Service Monitor (DPS)</Name>
+					<Description>A two state monitor powered by a PowerShell script.  Remember when setting the alert settings to raise an alert with the correct severity for the monitor's health state.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" SubElementID="Arguments">
+					<Name>Arguments</Name>
+					<Description>Arguments passed to the script as a string.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" SubElementID="Healthy">
+					<Name>Healthy</Name>
+					<Description>Healthy state</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" SubElementID="IntervalSeconds">
+					<Name>Interval (Seconds)</Name>
+					<Description>The number of seconds between monitor executions.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" SubElementID="SyncTime">
+					<Name>Sync Time (hh:mm)</Name>
+					<Description>The time at which this monitors executions should be sychronised around.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" SubElementID="TimeoutSeconds">
+					<Name>Timeout (Seconds)</Name>
+					<Description>The length of time the script has to complete before it is terminated.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.UnitMonitors.PowerShellTwoState.Service" SubElementID="Unhealthy">
+					<Name>Unhealthy</Name>
+					<Description>Unhealthy state</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript">
+					<Name>Run a PowerShell script (Community)</Name>
+					<Description>Executes a simple PowerShell script that can modify the system.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript" SubElementID="Arguments">
+					<Name>Arguments</Name>
+					<Description>The arguments passed to the PowerShell script (as a single string).</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript" SubElementID="TimeoutSeconds">
+					<Name>Timeout (Seconds)</Name>
+					<Description>The number of seconds after which the script is terminated.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring0">
+					<Name>PowerShell Monitoring - Community Management Pack - DPS</Name>
+					<Description>Allows you to create PowerShell monitors, rules and tasks using the SCOM consoles Authoring tab.  DPS 9/1/2020 added Console PowerShell Task.  Added Service monitor script template</Description>
+				</DisplayString>
+				<DisplayString ElementID="ConsoleTaskGeneratedByUId19fb76817574110b8aa6d9e26f5d108">
+					<Name>Test PoSh Console Task</Name>
+				</DisplayString>
+			</DisplayStrings>
+		</LanguagePack>
+	</LanguagePacks>
+</ManagementPack>

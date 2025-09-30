@@ -1,0 +1,3100 @@
+<ManagementPack ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="2.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<Manifest>
+		<Identity>
+			<ID>Windows.Computer.Netapp</ID>
+			<Version>1.0.0.144</Version>
+		</Identity>
+		<Name>Windows.Computer.Netapp</Name>
+		<References>
+			<Reference Alias="SC">
+				<ID>Microsoft.SystemCenter.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Windows">
+				<ID>Microsoft.Windows.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Health">
+				<ID>System.Health.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="System">
+				<ID>System.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SCIG">
+				<ID>Microsoft.SystemCenter.InstanceGroup.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SCInternal">
+				<ID>Microsoft.SystemCenter.Internal</ID>
+				<Version>7.0.8437.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Performance">
+				<ID>System.Performance.Library</ID>
+				<Version>7.0.8437.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+		</References>
+	</Manifest>
+	<TypeDefinitions>
+		<EntityTypes>
+			<ClassTypes>
+				<ClassType ID="Windows.Computer.Netapp.Computer" Accessibility="Public" Abstract="false" Base="Windows!Microsoft.Windows.ComputerRole" Hosted="true" Singleton="false" Extension="false">
+					<Property ID="Controllers" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="NodeName" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="vol_pna_IROB" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="vol_pna_WOC" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+				</ClassType>
+				<ClassType ID="Windows.Computer.Netapp.Controller" Comment="VSAE David Smith" Accessibility="Public" Abstract="false" Base="System!System.LogicalEntity" Hosted="false" Singleton="false" Extension="false">
+					<Property ID="ClusterName" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Comment" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="ComputerName" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="IpAddress" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="KeyC" Type="string" AutoIncrement="false" Key="true" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Ontapi" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Version" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+				</ClassType>
+				<ClassType ID="Windows.Computer.Netapp.Volume" Comment="VSAE David Smith&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Description=Discover the volumes for the controllers&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 14:31:25Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Abstract="false" Base="System!System.LogicalHardware" Hosted="true" Singleton="false" Extension="false">
+					<Property ID="Aggregate" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Available" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="40" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Comment" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Dedupe" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="40" MinLength="0" Required="false" Scale="0" />
+					<Property ID="EncryptSpecified" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="FilesTotal" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="FilesUsed" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="IsInfiniteVolume" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="JunctionPath" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="KeyV" Type="string" AutoIncrement="false" Key="true" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="NcController" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Node" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="TotalSize" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="40" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Used" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="40" MinLength="0" Required="false" Scale="0" />
+					<Property ID="VolState" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="VolumeName" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Vserver" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+				</ClassType>
+				<ClassType ID="Netapp.Volume.Monitor.PNA.Group" Comment="Created By David Smith" Accessibility="Public" Abstract="false" Base="SCIG!Microsoft.SystemCenter.InstanceGroup" Hosted="false" Singleton="true" Extension="false" />
+				<ClassType ID="Windows.Computer.Netapp.Aggregate" Comment="VSAE David Smith&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Description=Discovery the Netapp Aggregates Space in GB&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 14:31:39Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Abstract="false" Base="System!System.LogicalHardware" Hosted="true" Singleton="false" Extension="false">
+					<Property ID="Aggregate" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="AggState" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Available" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="40" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Comment" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="KeyA" Type="string" AutoIncrement="false" Key="true" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="NcController" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="TotalSize" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="40" MinLength="0" Required="false" Scale="0" />
+					<Property ID="UsedPct" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="40" MinLength="0" Required="false" Scale="0" />
+				</ClassType>
+			</ClassTypes>
+			<RelationshipTypes>
+				<RelationshipType ID="Windows.Computer.Netapp.Controllers.Relationship" Accessibility="Public" Abstract="false" Base="System!System.Containment">
+					<Source ID="Source" MinCardinality="0" MaxCardinality="2147483647" Type="Windows.Computer.Netapp.Computer" />
+					<Target ID="Target" MinCardinality="0" MaxCardinality="2147483647" Type="Windows.Computer.Netapp.Controller" />
+				</RelationshipType>
+				<RelationshipType ID="Windows.Computer.NetApp.Volume.Relationship" Accessibility="Public" Abstract="false" Base="System!System.Hosting">
+					<Source ID="Source" MinCardinality="0" MaxCardinality="2147483647" Type="Windows.Computer.Netapp.Controller" />
+					<Target ID="Target" MinCardinality="0" MaxCardinality="2147483647" Type="Windows.Computer.Netapp.Volume" />
+				</RelationshipType>
+				<RelationshipType ID="Windows.Computer.NetApp.Aggregate.Relationship" Accessibility="Public" Abstract="false" Base="System!System.Hosting">
+					<Source ID="Source" MinCardinality="0" MaxCardinality="2147483647" Type="Windows.Computer.Netapp.Controller" />
+					<Target ID="Target" MinCardinality="0" MaxCardinality="2147483647" Type="Windows.Computer.Netapp.Aggregate" />
+				</RelationshipType>
+			</RelationshipTypes>
+		</EntityTypes>
+		<ModuleTypes>
+			<DataSourceModuleType ID="Netapp.Aggregate.Monitor.DS" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="KeyA" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentError" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="ComputerName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="KeyA" Selector="$Config/KeyA$" ParameterType="string" />
+					<OverrideableParameter ID="PercentError" Selector="$Config/PercentError$" ParameterType="int" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<DataSource ID="Scheduler" TypeID="System!System.Scheduler">
+								<Scheduler>
+									<SimpleReccuringSchedule>
+										<Interval Unit="Seconds">$Config/IntervalSeconds$</Interval>
+										<SyncTime>$Config/SyncTime$</SyncTime>
+									</SimpleReccuringSchedule>
+									<ExcludeDates></ExcludeDates>
+								</Scheduler>
+							</DataSource>
+							<ProbeAction ID="PA" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+								<ScriptName>NetAppAggregateMonitorThreeState.ps1</ScriptName>
+								<ScriptBody>param([string]$KeyA,$PercentError,$PercentWarn,[string]$ComputerName)
+      #param($KeyA,$PercentError,$PercentWarn)
+      
+      # For testing
+      # $KeyA = "SCOMMS05.wellspan.org;nafscl502.wellspan.org;aggr_nl_data_10"
+      # $PercentError = 99
+      # $PercentWarn = 97
+      
+      $PercentError    = [int]::Parse($PercentError)
+      $PercentWarn     = [int]::Parse($PercentWarn)
+      
+      # Load MOMScript API
+      $api           = New-Object -ComObject 'MOM.ScriptAPI'
+      
+      $Global:Error.Clear()
+      $script:ErrorView      = 'NormalView'
+      $ErrorActionPreference = 'Continue'
+      $StartTime = Get-Date
+      $whoami = whoami
+      
+      $testedAt              = "Tested on: $(Get-Date -Format u) / $(([TimeZoneInfo]::Local).DisplayName)"
+      
+      $localComputerName     = $env:COMPUTERNAME
+      $localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+      $localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString	| Select-Object -First 1
+      $scriptName = "NetAppMonitorThreeState.ps1"
+      $proxyServer = ($KeyA -split ";")[0]
+      $cluster =  ($KeyA -split ";")[1]
+      $AggregateName  =  ($KeyA -split ";")[2]
+      
+      testedAt        = "Tested on: $(Get-Date -Format u) / $(([TimeZoneInfo]::Local).DisplayName)"
+      $EventID = 3110
+      
+      $api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nKey $($KeyA)`nPercentError $($PercentError)`nPercentWarn $($PercentWarn)`nProxy Server $($proxyServer)`nCluster $($cluster)")
+      
+      # Load DataONTAP, get NetApp credentials, Get controller info
+      import-module DataONTAP
+      $cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+      
+      # connect to NetApp server to get controller stats
+      $NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+      $ControllerName = $NcControllerInfo.Name
+      
+      # Get Aggregate info from cluster
+	  $navinfo = Get-NcAggr | where{$_.name -notmatch "aggr0_nanode"} | ?{$_.Name -match $AggregateName}
+	  # Exclude: aggr0_nanode05, aggr0_nanode06, aggr0_nanode505, aggr0_nanode506, aggr0_NANODE901, aggr0_NANODE902
+	  # Select: Name, NcController, Used, Available, TotalSize  (Used is percent, Available is TB, TotalSize is TB) [/1TB]
+
+      
+      $KeysAll = @()
+	  $Violations = @()
+	  $flagError = $false
+	  $flagWarn = $false
+      foreach ($item in $navinfo) {
+      	$available = $item.Available
+      	$total = $item.TotalSize
+      	$Used = $item.Used
+		$AggrName = $item.Name
+      	$key = $proxyServer +"_"+ $item.NcController
+      	$KeysAll += $AggrName
+      	$supplement = "Controller: $($item.NcController)`t Aggregate: $AggrName`t Available TB: $([int]($available/1TB))`t Total TB: $([int]($total/1TB))`t PercentUsed: $($Used)"
+		$FreeTB = [int]($available /1TB)
+		$TotalTB = [int]($total /1TB)
+      	
+		if ($Used -lt $PercentWarn) {
+   			$state       = 'GoodCondition'
+   			$supplement += "`n`tPercent below warn level $($PercentWarn)"
+   		} elseif ($Used -ge $PercentError) {
+   			$state       = 'ErrorCondition'
+   			$supplement += "`n`tPercent above error level $($PercentError)"
+			$flagError = $true
+			$Violations += $supplement
+   		} else {
+   			$state       = 'WarnCondition'
+   			$supplement += "`n`tPercent between warn and error level $($PercentWarn) - $($PercentError)"
+			$flagWarn = $true
+			$Violations += $supplement
+   		}																						
+	  }
+	  
+	  if ($Violations.count -ge 1) {
+		$bag = $api.CreatePropertybag()								
+		$bag.AddValue("Key",$KeyA)
+		if ($flagError) {$bag.AddValue("State",'ErrorCondition')} else {$bag.AddValue("State",'WarnCondition')}
+		$bag.AddValue("AggrName",$AggrName)		
+		$bag.AddValue("FreeSpace",$FreeTB)
+		$bag.AddValue("UsedPct", $Used)
+		$bag.AddValue("Supplement",$supplement)		
+		$bag.AddValue("TestedAt",$testedAt)			
+		$bag					
+      }
+      
+      #$Allkeys = $KeysAll -join "`n"
+      #$AggregateCounts = $navinfo.count
+      #$api.LogScriptEvent($ScriptName,3112,4,"`n Controller Name: $ControllerName `n Aggregate Count: $AggregateCounts `n Key: $($KeyA) All Keys: `n $($Allkeys) `n State: $($state) `n Supplement: $($supplement)")
+				</ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>KeyA</Name>
+										<Value>$Config/KeyA$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>PercentError</Name>
+										<Value>$Config/PercentError$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>PercentWarn</Name>
+										<Value>$Config/PercentWarn$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>ComputerName</Name>
+										<Value>$Config/ComputerName$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</ProbeAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PA">
+								<Node ID="Scheduler" />
+							</Node>
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.PropertyBagData</OutputType>
+			</DataSourceModuleType>
+			<DataSourceModuleType ID="Netapp.Volume.MonitorPNA.DS" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentError" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="volWOC" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="volIROB" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="PercentError" Selector="$Config/PercentError$" ParameterType="int" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<DataSource ID="Scheduler" TypeID="System!System.Scheduler">
+								<Scheduler>
+									<SimpleReccuringSchedule>
+										<Interval Unit="Seconds">$Config/IntervalSeconds$</Interval>
+										<SyncTime>$Config/SyncTime$</SyncTime>
+									</SimpleReccuringSchedule>
+									<ExcludeDates></ExcludeDates>
+								</Scheduler>
+							</DataSource>
+							<ProbeAction ID="PA" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+								<ScriptName>NetAppVolumeMonitorThreeState.ps1</ScriptName>
+								<ScriptBody>param($PercentError,$PercentWarn,[string]$volWOC,[string]$volIROB)
+      
+	$PercentError    = [int]::Parse($PercentError)
+	$PercentWarn     = [int]::Parse($PercentWarn)
+
+	# Load MOMScript API
+	$api           = New-Object -ComObject 'MOM.ScriptAPI'
+
+	$Global:Error.Clear()
+	$script:ErrorView      = 'NormalView'
+	$ErrorActionPreference = 'Continue'
+	$StartTime = Get-Date
+	$whoami = whoami
+
+	$localComputerName     = $env:COMPUTERNAME
+	$localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+	$localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString	| Select-Object -First 1
+	$scriptName = "NetAppMonitorThreeState2.ps1"
+
+	$testedAt        = "Tested on: $(Get-Date -Format u) / $(([TimeZoneInfo]::Local).DisplayName)"
+	$EventID = 3115
+
+	$api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nvolIROB $($volIROB)`nvolWOC $($volWOC)`nPercentError $($PercentError)`nPercentWarn $($PercentWarn)")
+
+	# Load DataONTAP, get NetApp credentials, Get controller info
+	import-module DataONTAP
+	#####      $cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+
+	# Controller registry values
+	$regPath               = 'HKLM:\SOFTWARE\WSH\NetApp'
+	$filePath              = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty FilePath
+	$controllers           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty Controllers
+	$vol_pna_WOC           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty vol_pna_WOC
+	$vol_pna_IROB           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty vol_pna_IROB
+	$servers = $controllers.split(",")
+
+	# connect to NetApp server to get controller stats
+	$navinfo = @()
+	foreach ($cluster in $servers) {
+	$volinfo = ""
+	$NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+	$ControllerName = $NcControllerInfo.Name
+
+	# Get volume info from cluster
+	$navinfo += get-ncvol | ?{$_.Name -match $vol_pna_WOC -or $_.Name -match $vol_pna_IROB}
+	}        
+
+	# Check the current netapp volumes space
+	$KeysAll = @()
+	foreach ($item in $navinfo) {
+	$item
+	$available = $item.available
+	$total = $item.TotalSize
+	$Used = $item.Used
+	$key = $localComputerName +";"+ $item.NcController +";"+ $item.Vserver +";"+ $item.Name
+	$KeysAll += $key
+	$supplement = "Volume: $($key)`t$($KeyV) `n Available: $($available)`t `n Total: $($total)`n PercentUsed: $($Used)"
+
+	$FreeGB = [int]($item.available /1GB)
+	if ($Used -lt $PercentWarn) {
+		$state       = 'GoodCondition'
+		$supplement += "`nPercent below warn level $($PercentWarn)"
+	} elseif ($Used -ge $PercentError) {
+		$state       = 'ErrorCondition'
+		$supplement += "`nPercent above error level $($PercentError)"
+	} else {
+		$state       = 'WarnCondition'
+		$supplement += "`nPercent between warn and error level $($PercentWarn) - $($PercentError)"
+	}																						
+
+	$api.LogScriptEvent($ScriptName,3117,4,"Key matched $key.  State is $state. $testedAt")
+
+	$bag = $api.CreatePropertybag()								
+	$bag.AddValue("State",$state)				
+	$bag.AddValue("Volume",$volName)
+	$bag.AddValue("FreeSpace",$FreeGB)
+	$bag.AddValue("UsedPct", $Used)
+	$bag.AddValue("Supplement",$supplement)		
+	$bag.AddValue("TestedAt",$testedAt)			
+	$bag					
+	}
+
+	$Allkeys = $KeysAll -join "`n"
+	$VolumeCounts = $navinfo.count
+	#$api.LogScriptEvent($ScriptName,3114,4,"`n Controller Name: $ControllerName `n Volume count: $VolumeCounts `n Key: $($KeyV) All Keys: `n $($Allkeys) `n State: $($state) `n Supplement: $($supplement)")</ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>PercentError</Name>
+										<Value>$Config/PercentError$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>PercentWarn</Name>
+										<Value>$Config/PercentWarn$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>volWOC</Name>
+										<Value>$Config/volWOC$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>volIROB</Name>
+										<Value>$Config/volIROB$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</ProbeAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PA">
+								<Node ID="Scheduler" />
+							</Node>
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.PropertyBagData</OutputType>
+			</DataSourceModuleType>
+			<DataSourceModuleType ID="Netapp.Volume.Monitor3.DS" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="KeyV" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentError" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="ComputerName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="KeyV" Selector="$Config/KeyV$" ParameterType="string" />
+					<OverrideableParameter ID="PercentError" Selector="$Config/PercentError$" ParameterType="int" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<DataSource ID="Scheduler" TypeID="System!System.Scheduler">
+								<Scheduler>
+									<SimpleReccuringSchedule>
+										<Interval Unit="Seconds">$Config/IntervalSeconds$</Interval>
+										<SyncTime>$Config/SyncTime$</SyncTime>
+									</SimpleReccuringSchedule>
+									<ExcludeDates></ExcludeDates>
+								</Scheduler>
+							</DataSource>
+							<ProbeAction ID="PA" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+								<ScriptName>NetAppVolumeMonitorThreeState.ps1</ScriptName>
+								<ScriptBody>param([string]$KeyV,$PercentError,$PercentWarn,[string]$ComputerName)
+#param($KeyV,$PercentError,$PercentWarn)
+
+# For testing
+# $KeyV = "SCOMTST01.wellspan.org_nafscl502.wellspan.org_svm_pna501_vol_pna527"
+# $PercentError = 97
+# $PercentWarn = 93
+
+$PercentError    = [int]::Parse($PercentError)
+$PercentWarn     = [int]::Parse($PercentWarn)
+
+# Load MOMScript API
+$api           = New-Object -ComObject 'MOM.ScriptAPI'
+
+$Global:Error.Clear()
+$script:ErrorView      = 'NormalView'
+$ErrorActionPreference = 'Continue'
+$StartTime = Get-Date
+$whoami = whoami
+
+$testedAt              = "Tested on: $(Get-Date -Format u) / $(([TimeZoneInfo]::Local).DisplayName)"
+
+$localComputerName     = $env:COMPUTERNAME
+$localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+$localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString	| Select-Object -First 1
+$scriptName = "NetAppMonitorThreeState.ps1"
+$proxyServer = ($KeyV -split ";")[0]
+$cluster =  ($KeyV -split ";")[1]
+$vserver =  ($KeyV -split ";")[2]
+$volName  =  ($KeyV -split ";")[3]
+
+testedAt        = "Tested on: $(Get-Date -Format u) / $(([TimeZoneInfo]::Local).DisplayName)"
+$EventID = 3110
+
+$api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nKey $($KeyV)`nPercentError $($PercentError)`nPercentWarn $($PercentWarn)`nProxy Server $($proxyServer)`nCluster $($cluster) `n vServer $($vserver) `n Volume $($volName)")
+
+# Load DataONTAP, get NetApp credentials, Get controller info
+import-module DataONTAP
+$cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+
+# connect to NetApp server to get controller stats
+$NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+$ControllerName = $NcControllerInfo.Name
+
+# Get volume info from cluster
+$navinfo = get-ncvol -name $volName -vserver $vserver
+
+$KeysAll = @()
+foreach ($item in $navinfo) {
+	$available = $item.available
+	$total = $item.TotalSize
+	$Used = $item.Used
+	$key = $proxyServer +";"+ $item.NcController +";"+ $item.Vserver +";"+ $item.Name
+	$KeysAll += $key
+	$supplement = "Volume: $($key)`t$($KeyV) `n Available: $($available)`t `n Total: $($total)`n PercentUsed: $($Used)"
+
+	if ($key -eq $KeyV) {
+		$FreeGB = [int]($item.available /1GB)
+		if ($Used -lt $PercentWarn) {
+			$state       = 'GoodCondition'
+			$supplement += "`nPercent below warn level $($PercentWarn)"
+		} elseif ($Used -ge $PercentError) {
+			$state       = 'ErrorCondition'
+			$supplement += "`nPercent above error level $($PercentError)"
+		} else {
+			$state       = 'WarnCondition'
+			$supplement += "`nPercent between warn and error level $($PercentWarn) - $($PercentError)"
+		}																						
+
+		#$api.LogScriptEvent($ScriptName,3111,4,"Key matched $key.  State is $state. $testedAt")
+
+		$bag = $api.CreatePropertybag()								
+		$bag.AddValue("Key",$KeyV)		
+		$bag.AddValue("State",$state)				
+		$bag.AddValue("Volume",$volName)
+		$bag.AddValue("FreeSpace",$FreeGB)
+		$bag.AddValue("UsedPct", $Used)
+		$bag.AddValue("Supplement",$supplement)		
+		$bag.AddValue("TestedAt",$testedAt)			
+		$bag					
+	}
+}
+
+$Allkeys = $KeysAll -join "`n"
+$VolumeCounts = $navinfo.count
+$api.LogScriptEvent($ScriptName,3112,4,"`n Controller Name: $ControllerName `n Volume count: $VolumeCounts `n Key: $($KeyV) All Keys: `n $($Allkeys) `n State: $($state) `n Supplement: $($supplement)")</ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>KeyV</Name>
+										<Value>$Config/KeyV$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>PercentError</Name>
+										<Value>$Config/PercentError$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>PercentWarn</Name>
+										<Value>$Config/PercentWarn$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>ComputerName</Name>
+										<Value>$Config/ComputerName$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</ProbeAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PA">
+								<Node ID="Scheduler" />
+							</Node>
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.PropertyBagData</OutputType>
+			</DataSourceModuleType>
+			<DataSourceModuleType ID="Netapp.Volume.FilesUsed.Monitor.DS" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="KeyV" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="ComputerName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="KeyV" Selector="$Config/KeyV$" ParameterType="string" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<DataSource ID="Scheduler" TypeID="System!System.Scheduler">
+								<Scheduler>
+									<SimpleReccuringSchedule>
+										<Interval Unit="Seconds">$Config/IntervalSeconds$</Interval>
+										<SyncTime>$Config/SyncTime$</SyncTime>
+									</SimpleReccuringSchedule>
+									<ExcludeDates></ExcludeDates>
+								</Scheduler>
+							</DataSource>
+							<ProbeAction ID="PA" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+								<ScriptName>Netapp.Volume.FilesUsed.Monitor.Two.State.ps1</ScriptName>
+								<ScriptBody>param([string]$KeyV,$PercentWarn,[string]$ComputerName)
+
+#=================================================================================
+# Assign script name variable for use in event logging.
+$ScriptName = "Netapp.Volume.FilesUsed.Monitor.ps1"
+$EventID = "3111"
+$proxyServer = ($KeyV -split ";")[0]
+$cluster =  ($KeyV -split ";")[1]
+$vserver =  ($KeyV -split ";")[2]
+$volName  =  ($KeyV -split ";")[3]
+#=================================================================================
+
+# Starting Script section - All scripts get this
+#=================================================================================
+# Gather the start time of the script
+$StartTime = Get-Date
+#Set variable to be used in logging events
+$whoami = whoami
+# Load MOMScript API
+$momapi = New-Object -comObject MOM.ScriptAPI
+# Load PropertyBag function
+$bag = $momapi.CreatePropertyBag()
+#Log script event that we are starting task
+$momapi.LogScriptEvent($ScriptName,$EventID,0,"`n Script is starting. `n Running as ($whoami).")
+#=================================================================================
+
+# Begin MAIN script section
+#=================================================================================
+$whoami = whoami
+$testedAt              = "Tested on: $(Get-Date -Format u) / $(([TimeZoneInfo]::Local).DisplayName)"
+$localComputerName     = $env:COMPUTERNAME
+$momapi.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`n localComputer $($localComputerName)`n ComputerName $($ComputerName)`n KeyV $($KeyV)`nPercentWarn $($PercentWarn)`nPercentError $($PercentError)")
+
+# Load DataONTAP, get NetApp credentials, Get controller info
+import-module DataONTAP
+$cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+
+# connect to NetApp server to get controller stats
+$NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+$ControllerName = $NcControllerInfo.Name
+
+# Get volume info from cluster
+$navinfo = get-ncvol -name $volName -vserver $vserver
+$item = $navinfo[0]
+
+$filesTotal = $item.FilesTotal
+$filesUsed = $item.FilesUsed
+$filesUsedPercent = ($filesUsed / $filesTotal ) * 100
+$key = $proxyServer +";"+ $item.NcController +";"+ $item.Vserver +";"+ $item.Name
+$supplement = "Volume: $($key)`t$($KeyV) `n Total Files: $($filesTotal)`t `n Used Files: $($filesUsed)`n Percent Used: $($filesUsedPercent)"
+
+
+#Check the value of Used percent
+if ($filesUsedPercent -lt $PercentWarn) {
+	$momapi.LogScriptEvent($ScriptName,$EventID,0,"Good Condition Found")
+	$bag.AddValue('Result','GoodCondition')
+	$state = 'GoodCondition'
+} ELSE {
+	$momapi.LogScriptEvent($ScriptName,$EventID,0,"Bad Condition Found")
+	$bag.AddValue('Result','BadCondition')
+	$state = 'BadCondition'
+}
+
+$count = $navinfo.count
+$supplement = "Keyv: $($keyV) PercentWarn: $($PercentWarn)  PercentError: $($PercentError) count ($count)"
+
+$bag.AddValue("Volume",$volName)		
+$bag.AddValue("State",$state)
+$bag.AddValue("FilesTotal",$filesTotal)
+$bag.AddValue("FilesUsed", $filesUsed)
+$bag.AddValue("FilesUsedPercent",$filesUsedPercent)
+$bag.AddValue("Supplement",$supplement)		
+$bag.AddValue("TestedAt",$testedAt)	
+
+# Return all bags
+$bag
+#=================================================================================
+# End MAIN script section
+
+
+# End of script section
+#=================================================================================
+#Log an event for script ending and total execution time.
+$EndTime = Get-Date
+$ScriptTime = ($EndTime - $StartTime).TotalSeconds
+#$momapi.LogScriptEvent($ScriptName,$EventID,0,"`n Script Completed. `n Script Runtime: ($ScriptTime) seconds.")
+#=================================================================================
+# End of script
+
+</ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>KeyV</Name>
+										<Value>$Config/KeyV$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>PercentWarn</Name>
+										<Value>$Config/PercentWarn$</Value>
+									</Parameter>
+									<Parameter>
+										<Name>ComputerName</Name>
+										<Value>$Config/ComputerName$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</ProbeAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PA">
+								<Node ID="Scheduler" />
+							</Node>
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.PropertyBagData</OutputType>
+			</DataSourceModuleType>
+		</ModuleTypes>
+		<MonitorTypes>
+			<UnitMonitorType ID="Netapp.Volume.Monitor.MonitorType3" Accessibility="Internal">
+				<MonitorTypeStates>
+					<MonitorTypeState ID="GoodCondition" NoDetection="false" />
+					<MonitorTypeState ID="WarnCondition" NoDetection="false" />
+					<MonitorTypeState ID="ErrorCondition" NoDetection="false" />
+				</MonitorTypeStates>
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="KeyV" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentError" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="ComputerName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="KeyV" Selector="$Config/KeyV$" ParameterType="string" />
+					<OverrideableParameter ID="PercentError" Selector="$Config/PercentError$" ParameterType="int" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<MonitorImplementation>
+					<MemberModules>
+						<DataSource ID="DS" TypeID="Netapp.Volume.Monitor3.DS">
+							<IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+							<SyncTime>$Config/SyncTime$</SyncTime>
+							<KeyV>$Config/KeyV$</KeyV>
+							<PercentError>$Config/PercentError$</PercentError>
+							<PercentWarn>$Config/PercentWarn$</PercentWarn>
+							<ComputerName>$Config/ComputerName$</ComputerName>
+							<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+						</DataSource>
+						<ConditionDetection ID="GoodConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">GoodCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="WarnConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">WarnCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="ErrorConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">ErrorCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+					</MemberModules>
+					<RegularDetections>
+						<RegularDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+					</RegularDetections>
+					<OnDemandDetections>
+						<OnDemandDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+					</OnDemandDetections>
+				</MonitorImplementation>
+			</UnitMonitorType>
+			<UnitMonitorType ID="Netapp.Volume.FilesUsed.Monitor.MonitorType" Accessibility="Internal">
+				<MonitorTypeStates>
+					<MonitorTypeState ID="GoodCondition" NoDetection="false" />
+					<MonitorTypeState ID="BadCondition" NoDetection="false" />
+				</MonitorTypeStates>
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="KeyV" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="ComputerName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="KeyV" Selector="$Config/KeyV$" ParameterType="string" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<MonitorImplementation>
+					<MemberModules>
+						<DataSource ID="DS" TypeID="Netapp.Volume.FilesUsed.Monitor.DS">
+							<IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+							<SyncTime>$Config/SyncTime$</SyncTime>
+							<KeyV>$Config/KeyV$</KeyV>
+							<PercentWarn>$Config/PercentWarn$</PercentWarn>
+							<ComputerName>$Config/ComputerName$</ComputerName>
+							<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+						</DataSource>
+						<ConditionDetection ID="GoodConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='Result']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">GoodCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="BadConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='Result']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">BadCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+					</MemberModules>
+					<RegularDetections>
+						<RegularDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="BadCondition">
+							<Node ID="BadConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+					</RegularDetections>
+					<OnDemandDetections>
+						<OnDemandDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="BadCondition">
+							<Node ID="BadConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+					</OnDemandDetections>
+				</MonitorImplementation>
+			</UnitMonitorType>
+			<UnitMonitorType ID="Netapp.Volume.Monitor.PNA.MonitorType3" Accessibility="Internal">
+				<MonitorTypeStates>
+					<MonitorTypeState ID="GoodCondition" NoDetection="false" />
+					<MonitorTypeState ID="WarnCondition" NoDetection="false" />
+					<MonitorTypeState ID="ErrorCondition" NoDetection="false" />
+				</MonitorTypeStates>
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="KeyV" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentError" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="ComputerName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="KeyV" Selector="$Config/KeyV$" ParameterType="string" />
+					<OverrideableParameter ID="PercentError" Selector="$Config/PercentError$" ParameterType="int" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<MonitorImplementation>
+					<MemberModules>
+						<DataSource ID="DS" TypeID="Netapp.Volume.Monitor3.DS">
+							<IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+							<SyncTime>$Config/SyncTime$</SyncTime>
+							<KeyV>$Config/KeyV$</KeyV>
+							<PercentError>$Config/PercentError$</PercentError>
+							<PercentWarn>$Config/PercentWarn$</PercentWarn>
+							<ComputerName>$Config/ComputerName$</ComputerName>
+							<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+						</DataSource>
+						<ConditionDetection ID="GoodConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">GoodCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="WarnConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">WarnCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="ErrorConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">ErrorCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+					</MemberModules>
+					<RegularDetections>
+						<RegularDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+					</RegularDetections>
+					<OnDemandDetections>
+						<OnDemandDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+					</OnDemandDetections>
+				</MonitorImplementation>
+			</UnitMonitorType>
+			<UnitMonitorType ID="Netapp.Volume.Monitor.PNA.Current.MonitorType" Accessibility="Internal">
+				<MonitorTypeStates>
+					<MonitorTypeState ID="GoodCondition" NoDetection="false" />
+					<MonitorTypeState ID="WarnCondition" NoDetection="false" />
+					<MonitorTypeState ID="ErrorCondition" NoDetection="false" />
+				</MonitorTypeStates>
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentError" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="volWOC" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="volIROB" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="PercentError" Selector="$Config/PercentError$" ParameterType="int" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<MonitorImplementation>
+					<MemberModules>
+						<DataSource ID="DS" TypeID="Netapp.Volume.MonitorPNA.DS">
+							<IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+							<SyncTime>$Config/SyncTime$</SyncTime>
+							<PercentError>$Config/PercentError$</PercentError>
+							<PercentWarn>$Config/PercentWarn$</PercentWarn>
+							<volWOC>$Config/volWOC$</volWOC>
+							<volIROB>$Config/volIROB$</volIROB>
+							<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+						</DataSource>
+						<ConditionDetection ID="GoodConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">GoodCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="WarnConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">WarnCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="ErrorConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">ErrorCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+					</MemberModules>
+					<RegularDetections>
+						<RegularDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+					</RegularDetections>
+					<OnDemandDetections>
+						<OnDemandDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+					</OnDemandDetections>
+				</MonitorImplementation>
+			</UnitMonitorType>
+			<UnitMonitorType ID="Netapp.Aggregate.Monitor.MonitorType3" Accessibility="Internal">
+				<MonitorTypeStates>
+					<MonitorTypeState ID="GoodCondition" NoDetection="false" />
+					<MonitorTypeState ID="WarnCondition" NoDetection="false" />
+					<MonitorTypeState ID="ErrorCondition" NoDetection="false" />
+				</MonitorTypeStates>
+				<Configuration>
+					<xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="0" name="SyncTime" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="KeyA" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentError" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element name="PercentWarn" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="ComputerName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int" />
+					<OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string" />
+					<OverrideableParameter ID="KeyA" Selector="$Config/KeyA$" ParameterType="string" />
+					<OverrideableParameter ID="PercentError" Selector="$Config/PercentError$" ParameterType="int" />
+					<OverrideableParameter ID="PercentWarn" Selector="$Config/PercentWarn$" ParameterType="int" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<MonitorImplementation>
+					<MemberModules>
+						<DataSource ID="DS" TypeID="Netapp.Aggregate.Monitor.DS">
+							<IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+							<SyncTime>$Config/SyncTime$</SyncTime>
+							<KeyA>$Config/KeyA$</KeyA>
+							<PercentError>$Config/PercentError$</PercentError>
+							<PercentWarn>$Config/PercentWarn$</PercentWarn>
+							<ComputerName>$Config/ComputerName$</ComputerName>
+							<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+						</DataSource>
+						<ConditionDetection ID="GoodConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">GoodCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="WarnConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">WarnCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+						<ConditionDetection ID="ErrorConditionFilter" TypeID="System!System.ExpressionFilter">
+							<Expression>
+								<SimpleExpression>
+									<ValueExpression>
+										<XPathQuery Type="String">Property[@Name='State']</XPathQuery>
+									</ValueExpression>
+									<Operator>Equal</Operator>
+									<ValueExpression>
+										<Value Type="String">ErrorCondition</Value>
+									</ValueExpression>
+								</SimpleExpression>
+							</Expression>
+						</ConditionDetection>
+					</MemberModules>
+					<RegularDetections>
+						<RegularDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+						<RegularDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</RegularDetection>
+					</RegularDetections>
+					<OnDemandDetections>
+						<OnDemandDetection MonitorTypeStateID="GoodCondition">
+							<Node ID="GoodConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="WarnCondition">
+							<Node ID="WarnConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+						<OnDemandDetection MonitorTypeStateID="ErrorCondition">
+							<Node ID="ErrorConditionFilter">
+								<Node ID="DS" />
+							</Node>
+						</OnDemandDetection>
+					</OnDemandDetections>
+				</MonitorImplementation>
+			</UnitMonitorType>
+		</MonitorTypes>
+	</TypeDefinitions>
+	<Monitoring>
+		<Discoveries>
+			<Discovery ID="Netapp.Volume.Monitor.PNA.Group.DiscoveryRule" Enabled="true" Target="Netapp.Volume.Monitor.PNA.Group" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryRelationship TypeID="SCIG!Microsoft.SystemCenter.InstanceGroupContainsEntities" />
+				</DiscoveryTypes>
+				<DataSource ID="GroupPopulationDataSource" TypeID="SC!Microsoft.SystemCenter.GroupPopulator">
+					<RuleId>$MPElement$</RuleId>
+					<GroupInstanceId>$MPElement[Name="Netapp.Volume.Monitor.PNA.Group"]$</GroupInstanceId>
+					<MembershipRules>
+						<MembershipRule>
+							<MonitoringClass>$MPElement[Name="Windows.Computer.Netapp.Volume"]$</MonitoringClass>
+							<RelationshipClass>$MPElement[Name="SCIG!Microsoft.SystemCenter.InstanceGroupContainsEntities"]$</RelationshipClass>
+							<Expression>
+								<RegExExpression>
+									<ValueExpression>
+										<Property>$MPElement[Name="Windows.Computer.Netapp.Volume"]/VolumeName$</Property>
+									</ValueExpression>
+									<Operator>ContainsSubstring</Operator>
+									<Pattern>vol_pna</Pattern>
+								</RegExExpression>
+							</Expression>
+						</MembershipRule>
+					</MembershipRules>
+				</DataSource>
+			</Discovery>
+			<Discovery ID="Windows.Computer.Netapp.Discover.Netapp.Aggregate" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Frequency=1 hour&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 12:54:47Z&lt;/LastModified&gt;&lt;/Silect&gt;" Enabled="true" Target="Windows.Computer.Netapp.Controller" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryClass TypeID="Windows.Computer.Netapp.Controller" />
+				</DiscoveryTypes>
+				<DataSource ID="DS6" TypeID="Windows!Microsoft.Windows.TimedPowerShell.DiscoveryProvider">
+					<IntervalSeconds>86400</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<ScriptName>DiscoverNetAppAggregate.ps1</ScriptName>
+					<ScriptBody>param($sourceId,$managedEntityId,$KeyC,$cluster,$nodeName)
+      
+      # Manual Testing section - put stuff here for manually testing script - typically parameters:
+      #=================================================================================
+      # $SourceId = '{00000000-0000-0000-0000-000000000000}'
+      # $ManagedEntityId = '{00000000-0000-0000-0000-000000000000}'
+      # $cluster = "nafscl502.wellspan.org"    #controllers: nafscl1,nafscl502,nafscl901
+      # $nodeName = "scomms05.wellspan.org"
+      # $keyC="SCOMMS05.wellspan.org_nafscl502.wellspan.org"
+      #==================================================================================
+      
+      $api           = New-Object -ComObject 'MOM.ScriptAPI'
+      $discoveryData = $api.CreateDiscoveryData(0, $sourceId, $managedEntityId)
+      
+      $Global:Error.Clear()
+      $script:ErrorView      = 'NormalView'
+      $ErrorActionPreference = 'Continue'
+      $StartTime = Get-Date
+      $whoami = whoami
+      
+      $localComputerName     = $env:COMPUTERNAME
+      $localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+      $localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString | Select-Object -First 1
+      $scriptName = "DiscoverNetAppAggregate.ps1"
+      $eventID = "3104"
+      
+      $api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nSource $($sourceId)`n ManagedEntityId $($managedEntityId)`nController $($cluster)`nNodeName $($nodeName)")
+      
+      # Load DataONTAP, get NetApp credentials, Get controller info
+      import-module DataONTAP
+      $cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+      # Controller registry values
+      #$regPath               = 'HKLM:\SOFTWARE\WSH\NetApp'
+      #$filePath              = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty FilePath
+      #$controllers           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty Controllers
+      #$servers = $controllers -split ","
+      
+      # connect to NetApp server to get controller stats
+      $NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+      
+      # Get Aggregate info from cluster
+      $navinfo =  Get-NcAggr | where{$_.name -notmatch "aggr0_nanode"}
+      
+      $comment = "Laste Updated " + (Get-Date).ToString()
+ #Aggregate, Comment, KeyA, NcController, AggState, UsedPct, Available, TotalSize     
+      foreach ($item in $navinfo) {
+      	$instance = $DiscoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Aggregate']$")
+           $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $KeyC)
+          $KeyA = $nodeName + ";" + $item.NcController  + ";" + $item.Name
+          $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/KeyA$", $KeyA) # Aggregate Key
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/Aggregate$", $item.name)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/Comment$", $comment)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/NcController$", $item.NcController.Name)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/AggState$", $item.State)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/UsedPct$", $item.Used.ToString())
+          if ([string]::IsNullOrEmpty($item.available)) {
+              [int64]$available = 0
+          } else {
+              [int64]$available = $item.available / 1GB
+          }
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/Available$", $available.ToString())
+          [int64]$totalSize =  $item.TotalSize / 1GB
+          $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/TotalSize$", $totalSize.ToString())
+          
+          $displayName = "Cluster:"+ $cluster + ";Controller:" + $item.NcController.Name + ";Aggregate:" + $item.Name
+          $instance.AddProperty("$MPElement[Name='System!System.Entity']/DisplayName$", $displayName)
+          $discoveryData.AddInstance($instance)
+      }
+      
+      #Log an event for script ending and total execution time.
+      $EndTime = Get-Date
+      $ScriptTime = ($EndTime - $StartTime).TotalSeconds
+      $api.LogScriptEvent($ScriptName,$EventID,0,"`n $($scriptName) Script Completed in ($ScriptTime) seconds  for $cluster")
+      
+      # Return Discovery Items Normally       $api.return($discoveryData)    
+      $discoveryData</ScriptBody>
+					<Parameters>
+						<Parameter>
+							<Name>sourceId</Name>
+							<Value>$MPElement$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>managedEntityId</Name>
+							<Value>$Target/Id$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>KeyC</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/KeyC$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>cluster</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ClusterName$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>nodeName</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ComputerName$</Value>
+						</Parameter>
+					</Parameters>
+					<TimeoutSeconds>240</TimeoutSeconds>
+				</DataSource>
+			</Discovery>
+			<Discovery ID="Windows.Computer.Netapp.Discover.Netapp.Aggregate.Relationships" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Frequency=1 hour&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 12:54:58Z&lt;/LastModified&gt;&lt;/Silect&gt;" Enabled="true" Target="Windows.Computer.Netapp.Controller" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryRelationship TypeID="SC!Microsoft.SystemCenter.HealthServiceShouldManageEntity" />
+					<DiscoveryRelationship TypeID="Windows.Computer.NetApp.Aggregate.Relationship" />
+				</DiscoveryTypes>
+				<DataSource ID="DS5" TypeID="Windows!Microsoft.Windows.TimedPowerShell.DiscoveryProvider">
+					<IntervalSeconds>86400</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<ScriptName>DiscoverNetAppAggregateRelationships.ps1</ScriptName>
+					<ScriptBody>param($sourceId,$managedEntityId,$KeyC,$cluster,$nodeName)
+      
+      # Manual Testing section - put stuff here for manually testing script - typically parameters:
+      #=================================================================================
+      # $SourceId = '{00000000-0000-0000-0000-000000000000}'
+      # $ManagedEntityId = '{00000000-0000-0000-0000-000000000000}'
+      # $cluster = "nafscl502.wellspan.org"    #controllers: nafscl1,nafscl502,nafscl901
+      # $nodeName = "scomtst01.wellspan.org"
+      #==================================================================================
+      
+      $api           = New-Object -ComObject 'MOM.ScriptAPI'
+      $discoveryData = $api.CreateDiscoveryData(0, $sourceId, $managedEntityId)
+      
+      $Global:Error.Clear()
+      $script:ErrorView      = 'NormalView'
+      $ErrorActionPreference = 'Continue'
+      $StartTime = Get-Date
+      $whoami = whoami
+      
+      $localComputerName     = $env:COMPUTERNAME
+      $localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+      $localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString | Select-Object -First 1
+      $scriptName = "DiscoverNetAppAggregateRelationships.ps1"
+      $eventID = "3105"
+      
+      $api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nSource $($sourceId)`nManagedEntityId $($managedEntityId)`nController $($cluster)`nNodeName $($nodeName)`nKeyC $($KeyC)")
+      
+      # Load DataONTAP, get NetApp credentials, Get controller info
+      import-module DataONTAP
+      $cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+      # Controller registry values
+      #$regPath               = 'HKLM:\SOFTWARE\WSH\NetApp'
+      #$filePath              = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty FilePath
+      #$controllers           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty Controllers
+      #$servers = $controllers -split ","
+      
+      
+      $srcInstance = $discoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Controller']$")	
+      $srcInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $KeyC)		
+      $discoveryData.AddInstance($srcInstance)
+      #$srcInstance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$", $nodeName)
+      #$srcInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ComputerName$", $nodeName)	
+      
+      
+      $healthInstance = $discoveryData.CreateClassInstance("$MPElement[Name='SC!Microsoft.SystemCenter.HealthService']$")
+      $healthInstance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$", $nodeName)
+      $discoveryData.AddInstance($healthInstance)
+      #$healthInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $KeyC)
+      #$healthInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ComputerName$", $nodeName)
+      
+      
+      # connect to NetApp server to get controller stats
+      $NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+      
+      # Get Aggregate info from cluster
+      $navinfo = Get-NcAggr | where{$_.name -notmatch "aggr0_nanode"}
+      
+      $comment = "Laste Updated " + (Get-Date).ToString()
+      
+      foreach ($item in $navinfo) {
+      	$instance = $DiscoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Aggregate']$")
+          $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $KeyC)
+          $KeyA = $nodeName + ";" + $cluster + ";" + $item.Name
+          $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/KeyA$", $KeyA) # Aggregate Key
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/Aggregate$", $item.name)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/Comment$", $comment)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/NcController$", $item.NcController.Name)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/AggState$", $item.State)
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/UsedPct$", $item.Used.ToString())
+          if ([string]::IsNullOrEmpty($item.available)) {
+              [int64]$available = 0
+          } else {
+              [int64]$available = $item.available / 1GB
+          }
+		  $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/Available$", $available.ToString())
+          [int64]$totalSize =  $item.TotalSize / 1GB
+          $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Aggregate']/TotalSize$", $totalSize.ToString())
+          
+          $displayName = "Cluster:"+ $cluster + ";Controller:" + $item.NcController.Name + ";Aggregate:" + $item.Name
+          $instance.AddProperty("$MPElement[Name='System!System.Entity']/DisplayName$", $displayName)
+          $discoveryData.AddInstance($instance)
+      
+        $relHealthInstance        = $discoveryData.CreateRelationShipInstance("$MPElement[Name='SC!Microsoft.SystemCenter.HealthServiceShouldManageEntity']$")
+      	$relHealthInstance.Source = $healthInstance
+      	$relHealthInstance.Target = $instance									
+      	$discoveryData.AddInstance($relHealthInstance)
+      					
+      	$relInstance        = $discoveryData.CreateRelationShipInstance("$MPElement[Name='Windows.Computer.Netapp.Aggregate']$")
+      	$relInstance.Source = $srcInstance
+      	$relInstance.Target = $instance									
+      	#$discoveryData.AddInstance($relInstance)
+      }
+      
+      #Log an event for script ending and total execution time.
+      $EndTime = Get-Date
+      $ScriptTime = ($EndTime - $StartTime).TotalSeconds
+      $api.LogScriptEvent($ScriptName,$EventID,0,"`n $($scriptName) Script Completed in ($ScriptTime) seconds for $cluster")
+      
+      # Return Discovery Items Normally       $api.return($discoveryData)    
+      $discoveryData
+      </ScriptBody>
+					<Parameters>
+						<Parameter>
+							<Name>sourceId</Name>
+							<Value>$MPElement$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>managedEntityId</Name>
+							<Value>$Target/Id$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>KeyC</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/KeyC$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>cluster</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ClusterName$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>nodeName</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ComputerName$</Value>
+						</Parameter>
+					</Parameters>
+					<TimeoutSeconds>240</TimeoutSeconds>
+				</DataSource>
+			</Discovery>
+			<Discovery ID="Windows.Computer.Netapp.Discover.Netapp.Comptuer.Proxy" Enabled="true" Target="Windows!Microsoft.Windows.Computer" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryClass TypeID="Windows.Computer.Netapp.Computer" />
+				</DiscoveryTypes>
+				<DataSource ID="DS1" TypeID="Windows!Microsoft.Windows.FilteredRegistryDiscoveryProvider">
+					<ComputerName>$Target/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</ComputerName>
+					<RegistryAttributeDefinitions>
+						<RegistryAttributeDefinition>
+							<AttributeName>KeyExists</AttributeName>
+							<Path>SOFTWARE\WSH\NetApp</Path>
+							<PathType>0</PathType>
+							<AttributeType>0</AttributeType>
+						</RegistryAttributeDefinition>
+						<RegistryAttributeDefinition>
+							<AttributeName>Controllers</AttributeName>
+							<Path>SOFTWARE\WSH\NetApp\Controllers</Path>
+							<PathType>1</PathType>
+							<AttributeType>1</AttributeType>
+						</RegistryAttributeDefinition>
+						<RegistryAttributeDefinition>
+							<AttributeName>vol_pna_WOC</AttributeName>
+							<Path>SOFTWARE\WSH\NetApp\vol_pna_WOC</Path>
+							<PathType>1</PathType>
+							<AttributeType>1</AttributeType>
+						</RegistryAttributeDefinition>
+						<RegistryAttributeDefinition>
+							<AttributeName>vol_pna_IROB</AttributeName>
+							<Path>SOFTWARE\WSH\NetApp\vol_pna_IROB</Path>
+							<PathType>1</PathType>
+							<AttributeType>1</AttributeType>
+						</RegistryAttributeDefinition>
+					</RegistryAttributeDefinitions>
+					<Frequency>86400</Frequency>
+					<ClassId>$MPElement[Name="Windows.Computer.Netapp.Computer"]$</ClassId>
+					<InstanceSettings>
+						<Settings>
+							<Setting>
+								<Name>$MPElement[Name="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Name>
+								<Value>$Target/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="System!System.Entity"]/DisplayName$</Name>
+								<Value>$Target/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="Windows.Computer.Netapp.Computer"]/NodeName$</Name>
+								<Value>$Target/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="Windows.Computer.Netapp.Computer"]/Controllers$</Name>
+								<Value>$Data/Values/Controllers$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="Windows.Computer.Netapp.Computer"]/vol_pna_WOC$</Name>
+								<Value>$Data/Values/vol_pna_WOC$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="Windows.Computer.Netapp.Computer"]/vol_pna_IROB$</Name>
+								<Value>$Data/Values/vol_pna_IROB$</Value>
+							</Setting>
+						</Settings>
+					</InstanceSettings>
+					<Expression>
+						<SimpleExpression>
+							<ValueExpression>
+								<XPathQuery>Values/KeyExists</XPathQuery>
+							</ValueExpression>
+							<Operator>Equal</Operator>
+							<ValueExpression>
+								<Value>true</Value>
+							</ValueExpression>
+						</SimpleExpression>
+					</Expression>
+				</DataSource>
+			</Discovery>
+			<Discovery ID="Windows.Computer.Netapp.Discover.Netapp.Controller.Relationship" Enabled="true" Target="Windows.Computer.Netapp.Computer" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryRelationship TypeID="SC!Microsoft.SystemCenter.HealthServiceShouldManageEntity" />
+					<DiscoveryRelationship TypeID="Windows.Computer.Netapp.Controllers.Relationship" />
+				</DiscoveryTypes>
+				<DataSource ID="DS3" TypeID="Windows!Microsoft.Windows.TimedPowerShell.DiscoveryProvider">
+					<IntervalSeconds>86400</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<ScriptName>DiscoverNetAppControllerRelationship.ps1</ScriptName>
+					<ScriptBody>param($sourceId,$managedEntityId,$controllers,$nodeName,$computerName)
+
+# Manual Testing section - put stuff here for manually testing script - typically parameters:
+#=================================================================================
+# $SourceId = '{00000000-0000-0000-0000-000000000000}'
+# $ManagedEntityId = '{00000000-0000-0000-0000-000000000000}'
+# $controllers = "nafscl1,nafscl502,nafscl901"
+# $nodeName = "scomtst01.wellspan.org"
+#==================================================================================
+
+$api           = New-Object -ComObject 'MOM.ScriptAPI'
+$discoveryData = $api.CreateDiscoveryData(0, $sourceId, $managedEntityId)
+
+$Global:Error.Clear()
+$script:ErrorView      = 'NormalView'
+$ErrorActionPreference = 'Continue'
+$StartTime = Get-Date
+$whoami = whoami
+
+$localComputerName     = $env:COMPUTERNAME
+$localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+$localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString | Select-Object -First 1
+$scriptName = "DiscoverNetAppControllerRelationships.ps1"
+$eventID = "3101"
+
+$api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nSource $($sourceId)`nManagedEntityId $($managedEntityId)`nControllers $($controllers)`nFilePath $($filePath)`nodeName $($nodeName)")
+
+# Load DataONTAP, get NetApp credentials, Get controller info
+import-module DataONTAP
+$cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+# Controller registry values
+#$regPath               = 'HKLM:\SOFTWARE\WSH\NetApp'
+#$controllers           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty Controllers
+
+$srcInstance = $discoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Computer']$")		
+$srcInstance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$", $nodeName)	
+#$srcInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Computer']/NodeName$", $nodeName)
+$discoveryData.AddInstance($srcInstance)
+		
+$healthInstance = $discoveryData.CreateClassInstance("$MPElement[Name='SC!Microsoft.SystemCenter.HealthService']$")		
+$healthInstance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$", $computerName)			
+$discoveryData.AddInstance($healthInstance)
+
+$servers = $controllers -split ","
+foreach ($server in $servers) {
+	# connect to NetApp server to get controller stats
+    $NcControllerInfo = Connect-NcController -Name $server -Credential $cred 
+	$ClusterName = (resolve-dnsname $NcControllerInfo.Name).Name
+	$keyC = $nodeName + "_"+ $ClusterName
+	$displayName = 'NetappProxy:' + $nodeName + "_Cluster:"+ $ClusterName
+	$comment = "Laste Updated " + (Get-Date).ToString()
+
+	#Controller Values: ComputerName, KeyC, Ontapi, Version, Name, IpAddress, Comment
+	$targetInstance = $discoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Controller']$")
+	#$targetinstance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$",$nodeName)   # Inherited Key Property
+	$targetInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ComputerName$", $nodeName)
+	$targetInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $keyC)
+	$targetInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/Ontapi$", $NcControllerInfo.Ontapi)
+	$targetInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/Version$", $NcControllerInfo.Version)
+	$targetInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ClusterName$", $ClusterName)
+	$targetInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/IpAddress$", $NcControllerInfo.Address.IPAddressToString)
+	$targetInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/Comment$", $comment)
+	$instance.AddProperty("$MPElement[Name='System!System.Entity']/DisplayName$", $displayName)
+
+	$discoveryData.AddInstance($targetInstance)
+
+	$relHealthInstance        = $discoveryData.CreateRelationShipInstance("$MPElement[Name='SC!Microsoft.SystemCenter.HealthServiceShouldManageEntity']$")
+	$relHealthInstance.Source = $healthInstance
+	$relHealthInstance.Target = $targetInstance									
+	$discoveryData.AddInstance($relHealthInstance)
+					
+	$relInstance        = $discoveryData.CreateRelationShipInstance("$MPElement[Name='Windows.Computer.Netapp.Controllers.Relationship']$")
+	$relInstance.Source = $srcInstance
+	$relInstance.Target = $targetInstance									
+	$discoveryData.AddInstance($relInstance)
+}
+
+#Log an event for script ending and total execution time.
+$EndTime = Get-Date
+$ScriptTime = ($EndTime - $StartTime).TotalSeconds
+$api.LogScriptEvent($ScriptName,$EventID,0,"`n $($scriptName) Script Completed in ($ScriptTime) seconds.")
+
+# Return Discovery Items Normally            $api.return($discoveryData)
+$discoveryData</ScriptBody>
+					<Parameters>
+						<Parameter>
+							<Name>sourceId</Name>
+							<Value>$MPElement$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>managedEntityId</Name>
+							<Value>$Target/Id$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>controllers</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Computer"]/Controllers$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>nodeName</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Computer"]/NodeName$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>ComputerName</Name>
+							<Value>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Value>
+						</Parameter>
+					</Parameters>
+					<TimeoutSeconds>240</TimeoutSeconds>
+				</DataSource>
+			</Discovery>
+			<Discovery ID="Windows.Computer.Netapp.Discover.Netapp.Controllers" Enabled="true" Target="Windows.Computer.Netapp.Computer" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryClass TypeID="Windows.Computer.Netapp.Controller" />
+				</DiscoveryTypes>
+				<DataSource ID="DS2" TypeID="Windows!Microsoft.Windows.TimedPowerShell.DiscoveryProvider">
+					<IntervalSeconds>86400</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<ScriptName>DiscoverNetstatWatcherItems.ps1</ScriptName>
+					<ScriptBody>param($sourceId,$managedEntityId,$controllers,$nodeName)
+
+# Manual Testing section - put stuff here for manually testing script - typically parameters:
+#=================================================================================
+# $SourceId = '{00000000-0000-0000-0000-000000000000}'
+# $ManagedEntityId = '{00000000-0000-0000-0000-000000000000}'
+# $controllers = "nafscl1,nafscl502,nafscl901"
+# $nodeName = "scomtst01.wellspan.org"
+#==================================================================================
+
+$api           = New-Object -ComObject 'MOM.ScriptAPI'
+$discoveryData = $api.CreateDiscoveryData(0, $sourceId, $managedEntityId)
+
+$Global:Error.Clear()
+$script:ErrorView      = 'NormalView'
+$ErrorActionPreference = 'Continue'
+$StartTime = Get-Date
+$whoami = whoami
+
+$localComputerName     = $env:COMPUTERNAME
+$localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+$localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString | Select-Object -First 1
+$scriptName = "DiscoverNetAppController.ps1"
+$eventID = "3203"
+	
+$api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nSource $($sourceId)`nManagedEntityId $($managedEntityId)`nControllers $($controllers)`nNodeName $($nodeName)`n")
+
+# Load DataONTAP, get NetApp credentials, Get controller info
+import-module DataONTAP
+$cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+# Controller registry values
+#$regPath               = 'HKLM:\SOFTWARE\WSH\NetApp'
+#$controllers           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty Controllers
+
+$servers = $controllers -split ","
+foreach ($server in $servers) {
+    # connect to NetApp server to get controller stats
+    $NcControllerInfo = Connect-NcController -Name $server -Credential $cred 
+	$ClusterName = (Resolve-DnsName $NcControllerInfo.Name).Name
+	$comment = "Laste Updated " + (Get-Date).ToString()
+	$keyC = $nodeName + "_"+ $ClusterName
+	$displayName = 'NetappProxy:' + $nodeName + "_Cluster:"+ $ClusterName
+	#Controller Values: ComputerName, KeyC, Ontapi, Version, Name, IpAddress, Comment
+	$instance = $discoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Controller']$")	
+	#$instance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$",$nodeName)   # Inherited Key Property
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $keyC)				  # Key propery
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ComputerName$", $nodeName)
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/Ontapi$", $NcControllerInfo.Ontapi)
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/Version$", $NcControllerInfo.Version)
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ClusterName$", $ClusterName)
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/IpAddress$", $NcControllerInfo.Address.IPAddressToString)
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/Comment$", $comment)
+	$instance.AddProperty("$MPElement[Name='System!System.Entity']/DisplayName$", $displayName)
+	$discoveryData.AddInstance($instance)
+
+	$api.LogScriptEvent($ScriptName,$EventID,4,"nodeName: $($nodeName)`nComputerName: $($nodeName)`nKeyC: $($keyC)`nOntapi: $($NcControllerInfo.Ontapi)`nVersion: $($NcControllerInfo.Version)`nClusterName: $($ClusterName)`nIpAddress: $($NcControllerInfo.Address.IPAddressToString)`nComment: $($comment)")
+}
+
+#Log an event for script ending and total execution time.
+$EndTime = Get-Date
+$ScriptTime = ($EndTime - $StartTime).TotalSeconds
+$api.LogScriptEvent($ScriptName,$EventID,0,"`n $($scriptName) Script Completed in ($ScriptTime) seconds.  For key $keyC")
+
+# Return Discovery Items Normally       $api.return($discoveryData)    
+$discoveryData
+</ScriptBody>
+					<Parameters>
+						<Parameter>
+							<Name>sourceId</Name>
+							<Value>$MPElement$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>managedEntityId</Name>
+							<Value>$Target/Id$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>controllers</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Computer"]/Controllers$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>nodeName</Name>
+							<Value>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Value>
+						</Parameter>
+					</Parameters>
+					<TimeoutSeconds>240</TimeoutSeconds>
+				</DataSource>
+			</Discovery>
+			<Discovery ID="Windows.Computer.Netapp.Discover.Netapp.Volume.Relationships" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Frequency=1 hour&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 12:55:14Z&lt;/LastModified&gt;&lt;/Silect&gt;" Enabled="true" Target="Windows.Computer.Netapp.Controller" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryRelationship TypeID="SC!Microsoft.SystemCenter.HealthServiceShouldManageEntity" />
+					<DiscoveryRelationship TypeID="Windows.Computer.NetApp.Volume.Relationship" />
+				</DiscoveryTypes>
+				<DataSource ID="DS5" TypeID="Windows!Microsoft.Windows.TimedPowerShell.DiscoveryProvider">
+					<IntervalSeconds>86400</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<ScriptName>DiscoverNetAppVolumeRelationships.ps1</ScriptName>
+					<ScriptBody>param($sourceId,$managedEntityId,$KeyC,$cluster,$nodeName)
+
+# Manual Testing section - put stuff here for manually testing script - typically parameters:
+#=================================================================================
+# $SourceId = '{00000000-0000-0000-0000-000000000000}'
+# $ManagedEntityId = '{00000000-0000-0000-0000-000000000000}'
+# $cluster = "nafscl502.wellspan.org"    #controllers: nafscl1,nafscl502,nafscl901
+# $nodeName = "scomtst01.wellspan.org"
+#==================================================================================
+
+$api           = New-Object -ComObject 'MOM.ScriptAPI'
+$discoveryData = $api.CreateDiscoveryData(0, $sourceId, $managedEntityId)
+
+$Global:Error.Clear()
+$script:ErrorView      = 'NormalView'
+$ErrorActionPreference = 'Continue'
+$StartTime = Get-Date
+$whoami = whoami
+
+$localComputerName     = $env:COMPUTERNAME
+$localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+$localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString | Select-Object -First 1
+$scriptName = "DiscoverNetAppVolumeRelationships.ps1"
+$eventID = "3103"
+
+$api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nSource $($sourceId)`nManagedEntityId $($managedEntityId)`nController $($cluster)`nNodeName $($nodeName)`nKeyC $($KeyC)")
+
+# Load DataONTAP, get NetApp credentials, Get controller info
+import-module DataONTAP
+$cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+# Controller registry values
+#$regPath               = 'HKLM:\SOFTWARE\WSH\NetApp'
+#$filePath              = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty FilePath
+#$controllers           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty Controllers
+#$servers = $controllers -split ","
+
+
+$srcInstance = $discoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Controller']$")	
+$srcInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $KeyC)		
+$discoveryData.AddInstance($srcInstance)
+#$srcInstance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$", $nodeName)
+#$srcInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ComputerName$", $nodeName)	
+
+
+$healthInstance = $discoveryData.CreateClassInstance("$MPElement[Name='SC!Microsoft.SystemCenter.HealthService']$")
+$healthInstance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$", $nodeName)
+$discoveryData.AddInstance($healthInstance)
+#$healthInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $keyC)
+#$healthInstance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/ComputerName$", $nodeName)
+
+
+# connect to NetApp server to get controller stats
+$NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+
+# Get volume info from cluster
+$navinfo = get-ncvol
+
+$comment = "Laste Updated " + (Get-Date).ToString()
+
+foreach ($item in $navinfo) {
+	$instance = $DiscoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Volume']$")
+    #$instance.AddProperty("$MPElement[Name='Windows!Microsoft.Windows.Computer']/PrincipalName$",$nodeName)   # Inherited Key Property
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $keyC)
+    $KeyV = $nodeName + ";" + $cluster + ";" + $item.Vserver + ";" + $item.Name
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/KeyV$", $KeyV) # Volume Key
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Aggregate$", $item.Aggregate)
+    if ([string]::IsNullOrEmpty($item.available)) {
+        [int64]$available = 0
+    } else {
+        [int64]$available = $item.available / 1GB
+    }
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Available$", $available.ToString())
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Dedupe$", $item.Dedupe)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/EncryptSpecified$", $item.EncryptSpecified)
+    if ([string]::IsNullOrEmpty($item.FilesTotal)) {
+        [int64]$filesTotal = 0
+    } else {
+        [int64]$filesTotal = $item.FilesTotal
+    }
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/FilesTotal$", $filesTotal.ToString())
+    if ([string]::IsNullOrEmpty($item.FilesUsed)) {
+        [int64]$filesUsed = 0
+    } else {
+        [int64]$filesUsed = $item.FilesUsed
+    }
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/FilesUsed$", $filesUsed.ToString())
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/IsInfiniteVolume$", $item.IsInfiniteVolume)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/JunctionPath$", $item.JunctionPath)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/VolumeName$", $item.Name)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/NcController$", $item.NcController.Name)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Node$", "Volume_$($item.Vserver):/vol/$($item.Name)")
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/VolState$", $item.State)
+    [int64]$totalSize =  $item.TotalSize / 1GB
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/TotalSize$", $totalSize.ToString())
+    [int64]$used = $totalSize - $available
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Used$", $used.ToString() )
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Vserver$",$item.Vserver )
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Comment$", $comment)
+    #$displayName = 'NetappVolume:' + $nodeName + "_Cluster:"+ $cluster + "_Vserver:" + $ite.Vserver + "_Volume:" + $item.Name
+    $displayName = "Cluster:"+ $cluster + ";Vserver:" + $item.Vserver + ";Volume:" + $item.Name
+    $instance.AddProperty("$MPElement[Name='System!System.Entity']/DisplayName$", $displayName)
+    $discoveryData.AddInstance($instance)
+
+    $relHealthInstance        = $discoveryData.CreateRelationShipInstance("$MPElement[Name='SC!Microsoft.SystemCenter.HealthServiceShouldManageEntity']$")
+	$relHealthInstance.Source = $healthInstance
+	$relHealthInstance.Target = $instance									
+	$discoveryData.AddInstance($relHealthInstance)
+					
+	$relInstance        = $discoveryData.CreateRelationShipInstance("$MPElement[Name='Windows.Computer.Netapp.Volume']$")
+	$relInstance.Source = $srcInstance
+	$relInstance.Target = $instance									
+	#$discoveryData.AddInstance($relInstance)
+}
+
+#Log an event for script ending and total execution time.
+$EndTime = Get-Date
+$ScriptTime = ($EndTime - $StartTime).TotalSeconds
+$api.LogScriptEvent($ScriptName,$EventID,0,"`n $($scriptName) Script Completed in ($ScriptTime) seconds for $cluster")
+
+# Return Discovery Items Normally       $api.return($discoveryData)    
+$discoveryData
+</ScriptBody>
+					<Parameters>
+						<Parameter>
+							<Name>sourceId</Name>
+							<Value>$MPElement$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>managedEntityId</Name>
+							<Value>$Target/Id$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>KeyC</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/KeyC$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>cluster</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ClusterName$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>nodeName</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ComputerName$</Value>
+						</Parameter>
+					</Parameters>
+					<TimeoutSeconds>240</TimeoutSeconds>
+				</DataSource>
+			</Discovery>
+			<Discovery ID="Windows.Computer.Netapp.Discover.Netapp.Volumes" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Frequency=1 hour&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 12:55:23Z&lt;/LastModified&gt;&lt;/Silect&gt;" Enabled="true" Target="Windows.Computer.Netapp.Controller" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryClass TypeID="Windows.Computer.Netapp.Controller" />
+				</DiscoveryTypes>
+				<DataSource ID="DS4" TypeID="Windows!Microsoft.Windows.TimedPowerShell.DiscoveryProvider">
+					<IntervalSeconds>86400</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<ScriptName>DiscoverNetAppVolumes.ps1</ScriptName>
+					<ScriptBody>param($sourceId,$managedEntityId,$KeyC,$cluster,$nodeName)
+
+# Manual Testing section - put stuff here for manually testing script - typically parameters:
+#=================================================================================
+# $SourceId = '{00000000-0000-0000-0000-000000000000}'
+# $ManagedEntityId = '{00000000-0000-0000-0000-000000000000}'
+# $cluster = "nafscl502.wellspan.org"    #controllers: nafscl1,nafscl502,nafscl901
+# $nodeName = "scomtst01.wellspan.org"
+#==================================================================================
+
+$api           = New-Object -ComObject 'MOM.ScriptAPI'
+$discoveryData = $api.CreateDiscoveryData(0, $sourceId, $managedEntityId)
+
+$Global:Error.Clear()
+$script:ErrorView      = 'NormalView'
+$ErrorActionPreference = 'Continue'
+$StartTime = Get-Date
+$whoami = whoami
+
+$localComputerName     = $env:COMPUTERNAME
+$localComputerDomain   = ([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain()).Name
+$localIPAddresses      = ([System.Net.Dns]::GetHostAddresses($localComputerName)) | Where-Object { $_.AddressFamily -eq 'interNetwork' } | Select-Object -ExpandProperty IPAddressToString | Select-Object -First 1
+$scriptName = "DiscoverNetAppVolumes.ps1"
+$eventID = "3102"
+
+$api.LogScriptEvent($ScriptName,$EventID,4,"Starting script $($scriptName)`nRunning as ($whoami)`nSource $($sourceId)`n ManagedEntityId $($managedEntityId)`nController $($cluster)`nNodeName $($nodeName)")
+
+# Load DataONTAP, get NetApp credentials, Get controller info
+import-module DataONTAP
+$cred =  Import-Clixml E:\scripts\Netapp\netapp.dat
+# Controller registry values
+#$regPath               = 'HKLM:\SOFTWARE\WSH\NetApp'
+#$filePath              = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty FilePath
+#$controllers           = Get-ItemProperty -Path $regPath | Select-Object -ExpandProperty Controllers
+#$servers = $controllers -split ","
+
+# connect to NetApp server to get controller stats
+$NcControllerInfo = Connect-NcController -Name $cluster -Credential $cred 
+
+# Get volume info from cluster
+$navinfo = get-ncvol
+
+$comment = "Laste Updated " + (Get-Date).ToString()
+
+foreach ($item in $navinfo) {
+	$instance = $DiscoveryData.CreateClassInstance("$MPElement[Name='Windows.Computer.Netapp.Volume']$")
+     $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Controller']/KeyC$", $keyC)
+    $KeyV = $nodeName + ";" + $cluster + ";" + $item.Vserver + ";" + $item.Name
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/KeyV$", $KeyV) # Volume Key
+	$instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Aggregate$", $item.Aggregate)
+    if ([string]::IsNullOrEmpty($item.available)) {
+        [int64]$available = 0
+    } else {
+        [int64]$available = $item.available / 1GB
+    }
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Available$", $available.ToString())
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Dedupe$", $item.Dedupe)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/EncryptSpecified$", $item.EncryptSpecified)
+    if ([string]::IsNullOrEmpty($item.FilesTotal)) {
+        [int64]$filesTotal = 0
+    } else {
+        [int64]$filesTotal = $item.FilesTotal
+    }
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/FilesTotal$", $filesTotal.ToString())
+    if ([string]::IsNullOrEmpty($item.FilesUsed)) {
+        [int64]$filesUsed = 0
+    } else {
+        [int64]$filesUsed = $item.FilesUsed
+    }
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/FilesUsed$", $filesUsed.ToString())
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/IsInfiniteVolume$", $item.IsInfiniteVolume)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/JunctionPath$", $item.JunctionPath)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/VolumeName$", $item.Name)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/NcController$", $item.NcController.Name)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Node$", "Volume_$($item.Vserver):/vol/$($item.Name)")
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/VolState$", $item.State)
+    [int64]$totalSize =  $item.TotalSize / 1GB
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/TotalSize$", $totalSize.ToString())
+    [int64]$used = $totalSize - $available
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Used$", $used.ToString())
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Vserver$",$item.Vserver)
+    $instance.AddProperty("$MPElement[Name='Windows.Computer.Netapp.Volume']/Comment$", $comment)
+    #$displayName = 'NetappVolume:' + $nodeName + "_Cluster:"+ $cluster + "_Vserver:" + $item.Vserver + "_Volume:" + $item.Name
+    $displayName = "Cluster:"+ $cluster + ";Vserver:" + $item.Vserver + ";Volume:" + $item.Name
+    $instance.AddProperty("$MPElement[Name='System!System.Entity']/DisplayName$", $displayName)
+    $discoveryData.AddInstance($instance)
+}
+
+#Log an event for script ending and total execution time.
+$EndTime = Get-Date
+$ScriptTime = ($EndTime - $StartTime).TotalSeconds
+$api.LogScriptEvent($ScriptName,$EventID,0,"`n $($scriptName) Script Completed in ($ScriptTime) seconds  for $cluster")
+
+# Return Discovery Items Normally       $api.return($discoveryData)    
+$discoveryData</ScriptBody>
+					<Parameters>
+						<Parameter>
+							<Name>sourceId</Name>
+							<Value>$MPElement$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>managedEntityId</Name>
+							<Value>$Target/Id$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>KeyC</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/KeyC$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>cluster</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ClusterName$</Value>
+						</Parameter>
+						<Parameter>
+							<Name>nodeName</Name>
+							<Value>$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ComputerName$</Value>
+						</Parameter>
+					</Parameters>
+					<TimeoutSeconds>240</TimeoutSeconds>
+				</DataSource>
+			</Discovery>
+		</Discoveries>
+		<Monitors>
+			<UnitMonitor ID="Netapp.Aggregate.Monitor" Comment="Netapp Aggregate Monitor Created in MP Studio by David Smith&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Enabled=false&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 14:57:22Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="Windows.Computer.Netapp.Aggregate" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Netapp.Aggregate.Monitor.MonitorType3" ConfirmDelivery="true">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="Netapp.Aggregate.Monitor.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='State']$</AlertParameter1>
+						<AlertParameter2>$Data/Context/Property[@Name='AggrName']$</AlertParameter2>
+						<AlertParameter3>$Data/Context/Property[@Name='FreeSpace']$</AlertParameter3>
+						<AlertParameter4>$Data/Context/Property[@Name='UsedPct']$</AlertParameter4>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="GoodCondition" MonitorTypeStateID="GoodCondition" HealthState="Success" />
+					<OperationalState ID="WarnCondition" MonitorTypeStateID="WarnCondition" HealthState="Warning" />
+					<OperationalState ID="ErrorCondition" MonitorTypeStateID="ErrorCondition" HealthState="Error" />
+				</OperationalStates>
+				<Configuration>
+					<IntervalSeconds>3600</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<KeyA>$Target/Property[Type="Windows.Computer.Netapp.Aggregate"]/KeyA$</KeyA>
+					<PercentError>99</PercentError>
+					<PercentWarn>97</PercentWarn>
+					<ComputerName>$Target/Property[Type="Windows.Computer.Netapp.Aggregate"]/Aggregate$</ComputerName>
+					<TimeoutSeconds>120</TimeoutSeconds>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Netapp.Volume.FilesUsed.Monitor.Two.State" Accessibility="Public" Enabled="true" Target="Windows.Computer.Netapp.Volume" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Netapp.Volume.FilesUsed.Monitor.MonitorType" ConfirmDelivery="true">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="Netapp.Volume.FilesUsed.Monitor.Two.State.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='Result']$</AlertParameter1>
+						<AlertParameter2>$Data/Context/Property[@Name='Volume']$</AlertParameter2>
+						<AlertParameter3>$Data/Context/Property[@Name='FilesTotal']$</AlertParameter3>
+						<AlertParameter4>$Data/Context/Property[@Name='FilesUsed']$</AlertParameter4>
+						<AlertParameter5>$Data/Context/Property[@Name='FilesUsedPercent']$</AlertParameter5>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="GoodCondition" MonitorTypeStateID="GoodCondition" HealthState="Success" />
+					<OperationalState ID="BadCondition" MonitorTypeStateID="BadCondition" HealthState="Warning" />
+				</OperationalStates>
+				<Configuration>
+					<IntervalSeconds>3600</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<KeyV>$Target/Property[Type="Windows.Computer.Netapp.Volume"]/KeyV$</KeyV>
+					<PercentWarn>80</PercentWarn>
+					<ComputerName>$Target/Property[Type="Windows.Computer.Netapp.Volume"]/VolumeName$</ComputerName>
+					<TimeoutSeconds>120</TimeoutSeconds>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Netapp.Volume.Monitor" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;AlertMessage=&#xD;&#xA;              Netapp Volume Monitor: detected a bad condition&#xD;&#xA;           &lt;/Previous&gt;&lt;LastModified&gt;2022-05-25 13:46:14Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="Windows.Computer.Netapp.Volume" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Netapp.Volume.Monitor.MonitorType3" ConfirmDelivery="true">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="Netapp.Volume.Monitor.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='State']$</AlertParameter1>
+						<AlertParameter2>$Data/Context/Property[@Name='Volume']$</AlertParameter2>
+						<AlertParameter3>$Data/Context/Property[@Name='FreeSpace']$</AlertParameter3>
+						<AlertParameter4>$Data/Context/Property[@Name='UsedPct']$</AlertParameter4>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="GoodCondition" MonitorTypeStateID="GoodCondition" HealthState="Success" />
+					<OperationalState ID="WarnCondition" MonitorTypeStateID="WarnCondition" HealthState="Warning" />
+					<OperationalState ID="ErrorCondition" MonitorTypeStateID="ErrorCondition" HealthState="Error" />
+				</OperationalStates>
+				<Configuration>
+					<IntervalSeconds>3600</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<KeyV>$Target/Property[Type="Windows.Computer.Netapp.Volume"]/KeyV$</KeyV>
+					<PercentError>95</PercentError>
+					<PercentWarn>90</PercentWarn>
+					<ComputerName>$Target/Property[Type="Windows.Computer.Netapp.Volume"]/VolumeName$</ComputerName>
+					<TimeoutSeconds>120</TimeoutSeconds>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Netapp.Volume.Monitor.PNA" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;DisplayName=ISPACS-2 PNA Netapp Volume Monitor&lt;/Previous&gt;&lt;LastModified&gt;2022-06-29 12:10:40Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="false" Target="Windows.Computer.Netapp.Volume" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Netapp.Volume.Monitor.PNA.MonitorType3" ConfirmDelivery="true">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="Netapp.Volume.Monitor.PNA.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>High</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='State']$</AlertParameter1>
+						<AlertParameter2>$Data/Context/Property[@Name='Volume']$</AlertParameter2>
+						<AlertParameter3>$Data/Context/Property[@Name='FreeSpace']$</AlertParameter3>
+						<AlertParameter4>$Data/Context/Property[@Name='UsedPct']$</AlertParameter4>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="GoodCondition" MonitorTypeStateID="GoodCondition" HealthState="Success" />
+					<OperationalState ID="WarnCondition" MonitorTypeStateID="WarnCondition" HealthState="Warning" />
+					<OperationalState ID="ErrorCondition" MonitorTypeStateID="ErrorCondition" HealthState="Error" />
+				</OperationalStates>
+				<Configuration>
+					<IntervalSeconds>3600</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<KeyV>$Target/Property[Type="Windows.Computer.Netapp.Volume"]/KeyV$</KeyV>
+					<PercentError>95</PercentError>
+					<PercentWarn>90</PercentWarn>
+					<ComputerName>$Target/Property[Type="Windows.Computer.Netapp.Volume"]/VolumeName$</ComputerName>
+					<TimeoutSeconds>120</TimeoutSeconds>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Netapp.Volume.Monitor.PNA.Current" Comment="Created by David Smith in MP Studio.  Fragment is NetAppVolumeGB_CurrentPNA.Monitor.mpx" Accessibility="Public" Enabled="false" Target="Windows.Computer.Netapp.Computer" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Netapp.Volume.Monitor.PNA.Current.MonitorType" ConfirmDelivery="true">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="Netapp.Volume.Monitor.PNA.Current.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>High</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='State']$</AlertParameter1>
+						<AlertParameter2>$Data/Context/Property[@Name='Volume']$</AlertParameter2>
+						<AlertParameter3>$Data/Context/Property[@Name='FreeSpace']$</AlertParameter3>
+						<AlertParameter4>$Data/Context/Property[@Name='UsedPct']$</AlertParameter4>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="GoodCondition" MonitorTypeStateID="GoodCondition" HealthState="Success" />
+					<OperationalState ID="WarnCondition" MonitorTypeStateID="WarnCondition" HealthState="Warning" />
+					<OperationalState ID="ErrorCondition" MonitorTypeStateID="ErrorCondition" HealthState="Error" />
+				</OperationalStates>
+				<Configuration>
+					<IntervalSeconds>3600</IntervalSeconds>
+					<SyncTime></SyncTime>
+					<PercentError>95</PercentError>
+					<PercentWarn>90</PercentWarn>
+					<volWOC>$Target/Property[Type="Windows.Computer.Netapp.Computer"]/vol_pna_WOC$</volWOC>
+					<volIROB>$Target/Property[Type="Windows.Computer.Netapp.Computer"]/vol_pna_IROB$</volIROB>
+					<TimeoutSeconds>120</TimeoutSeconds>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Windows.Computer.Netapp.Monitor.Netapp.Computer" Accessibility="Internal" Enabled="true" Target="Windows.Computer.Netapp.Computer" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Windows!Microsoft.Windows.WmiBased.Performance.ConsecutiveSamplesThreshold" ConfirmDelivery="false">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="Windows.Computer.Netapp.Monitor.Netapp.Computer.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="ConditionTrue" MonitorTypeStateID="ConditionTrue" HealthState="Error" />
+					<OperationalState ID="ConditionFalse" MonitorTypeStateID="ConditionFalse" HealthState="Success" />
+				</OperationalStates>
+				<Configuration>
+					<NameSpace>root\cimv2</NameSpace>
+					<Query>SELECT * FROM Win32_PingStatus WHERE Address='$Target/Property[Type="Windows.Computer.Netapp.Computer"]/NodeName$'</Query>
+					<Frequency>300</Frequency>
+					<ObjectName>tcpPingCheck</ObjectName>
+					<CounterName>PingCheckResponse</CounterName>
+					<InstanceName></InstanceName>
+					<Value>$Data/Property[@Name='StatusCode']$</Value>
+					<Threshold>0</Threshold>
+					<Direction>greater</Direction>
+					<NumSamples>4</NumSamples>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Windows.Computer.Netapp.Monitor.Netapp.Controller" Accessibility="Internal" Enabled="true" Target="Windows.Computer.Netapp.Controller" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Windows!Microsoft.Windows.WmiBased.Performance.ConsecutiveSamplesThreshold" ConfirmDelivery="false">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="Windows.Computer.Netapp.Monitor.Netapp.Controller.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="ConditionTrue" MonitorTypeStateID="ConditionTrue" HealthState="Error" />
+					<OperationalState ID="ConditionFalse" MonitorTypeStateID="ConditionFalse" HealthState="Success" />
+				</OperationalStates>
+				<Configuration>
+					<NameSpace>root\cimv2</NameSpace>
+					<Query>SELECT * FROM Win32_PingStatus WHERE Address='$Target/Property[Type="Windows.Computer.Netapp.Controller"]/ComputerName$'</Query>
+					<Frequency>300</Frequency>
+					<ObjectName>tcpPingCheck</ObjectName>
+					<CounterName>PingCheckResponse</CounterName>
+					<InstanceName></InstanceName>
+					<Value>$Data/Property[@Name='StatusCode']$</Value>
+					<Threshold>0</Threshold>
+					<Direction>greater</Direction>
+					<NumSamples>4</NumSamples>
+				</Configuration>
+			</UnitMonitor>
+		</Monitors>
+	</Monitoring>
+	<Presentation>
+		<Views>
+			<View ID="Windows.Computer.Netapp.View.State.Proxy.Computer" Accessibility="Internal" Enabled="true" Target="Windows.Computer.Netapp.Computer" TypeID="SC!Microsoft.SystemCenter.StateViewType" Visible="true">
+				<Category>Operations</Category>
+			</View>
+			<View ID="Windows.Computer.Netapp.View.State.Netapp.Controller" Accessibility="Internal" Enabled="true" Target="Windows.Computer.Netapp.Controller" TypeID="SC!Microsoft.SystemCenter.StateViewType" Visible="true">
+				<Category>Operations</Category>
+				<Presentation>
+					<ColumnInfo Grouped="false" Index="0" IsSortable="true" SortIndex="-1" SortOrder="Descending" Sorted="false" Visible="true" Width="100">
+						<Name>State</Name>
+						<Id>Windows.Computer.Netapp.Controller-*-5cd1e7de-b20b-078a-d345-69339b0da18b-*-Health</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="1" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>In Maintenance Mode</Name>
+						<Id>InMaintenanceMode</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="2" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Name</Name>
+						<Id>Name</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="3" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Path</Name>
+						<Id>Path</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="4" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Display Name</Name>
+						<Id>System.Entity/DisplayName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="5" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>KeyC</Name>
+						<Id>Windows.Computer.Netapp.Controller/KeyC</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="6" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>ComputerName</Name>
+						<Id>Windows.Computer.Netapp.Controller/ComputerName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="8" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Ontapi</Name>
+						<Id>Windows.Computer.Netapp.Controller/Ontapi</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="9" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Version</Name>
+						<Id>Windows.Computer.Netapp.Controller/Version</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="7" IsSortable="true" SortIndex="0" SortOrder="Descending" Sorted="true" Visible="true" Width="100">
+						<Name>ClusterName</Name>
+						<Id>Windows.Computer.Netapp.Controller/ClusterName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="10" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>IpAddress</Name>
+						<Id>Windows.Computer.Netapp.Controller/IpAddress</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="11" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Comment</Name>
+						<Id>Windows.Computer.Netapp.Controller/Comment</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="12" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>NetApp Volume Class</Name>
+						<Id>Windows.Computer.Netapp.Volume</Id>
+					</ColumnInfo>
+				</Presentation>
+			</View>
+			<View ID="Windows.Computer.Netapp.View.State.Netapp.Volumes" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Description=View netapp volumes&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 13:44:18Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Internal" Enabled="true" Target="Windows.Computer.Netapp.Volume" TypeID="SC!Microsoft.SystemCenter.StateViewType" Visible="true">
+				<Category>Operations</Category>
+				<Criteria></Criteria>
+				<Presentation>
+					<ColumnInfo Grouped="false" Index="0" IsSortable="true" SortIndex="-1" SortOrder="Descending" Sorted="false" Visible="true" Width="100">
+						<Name>State</Name>
+						<Id>Windows.Computer.Netapp.Volume-*-cbf61816-9119-2200-d0ce-a8b028bc1618-*-Health</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="1" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>In Maintenance Mode</Name>
+						<Id>InMaintenanceMode</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="2" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Name</Name>
+						<Id>Name</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="3" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Path</Name>
+						<Id>Path</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="4" IsSortable="true" SortIndex="0" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Display Name</Name>
+						<Id>System.Entity/DisplayName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="5" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>KeyV</Name>
+						<Id>Windows.Computer.Netapp.Volume/KeyV</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="6" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Aggregate</Name>
+						<Id>Windows.Computer.Netapp.Volume/Aggregate</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="18" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Dedupe</Name>
+						<Id>Windows.Computer.Netapp.Volume/Dedupe</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="7" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>EncryptSpecified</Name>
+						<Id>Windows.Computer.Netapp.Volume/EncryptSpecified</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="8" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>FilesTotal</Name>
+						<Id>Windows.Computer.Netapp.Volume/FilesTotal</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="9" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>FilesUsed</Name>
+						<Id>Windows.Computer.Netapp.Volume/FilesUsed</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="10" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>IsInfiniteVolume</Name>
+						<Id>Windows.Computer.Netapp.Volume/IsInfiniteVolume</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="11" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>JunctionPath</Name>
+						<Id>Windows.Computer.Netapp.Volume/JunctionPath</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="12" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>NcController</Name>
+						<Id>Windows.Computer.Netapp.Volume/NcController</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="13" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>VolumeState</Name>
+						<Id>Windows.Computer.Netapp.Volume/VolState</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="14" IsSortable="true" SortIndex="-1" SortOrder="Descending" Sorted="false" Visible="true" Width="100">
+						<Name>VolumeName</Name>
+						<Id>Windows.Computer.Netapp.Volume/VolumeName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="16" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Available</Name>
+						<Id>Windows.Computer.Netapp.Volume/Available</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="17" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Node</Name>
+						<Id>Windows.Computer.Netapp.Volume/Node</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="19" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Comment</Name>
+						<Id>Windows.Computer.Netapp.Volume/Comment</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="20" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Used</Name>
+						<Id>Windows.Computer.Netapp.Volume/Used</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="15" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Vserver</Name>
+						<Id>Windows.Computer.Netapp.Volume/Vserver</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="21" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>TotalSize</Name>
+						<Id>Windows.Computer.Netapp.Volume/TotalSize</Id>
+					</ColumnInfo>
+				</Presentation>
+			</View>
+			<View ID="Windows.Computer.Netapp.View.Alert.Netapp.Volume" Accessibility="Internal" Enabled="true" Target="Windows.Computer.Netapp.Computer" TypeID="SC!Microsoft.SystemCenter.AlertViewType" Visible="true">
+				<Category>Operations</Category>
+				<Criteria>
+					<SeverityList>
+						<Severity>Success</Severity>
+						<Severity>Warning</Severity>
+						<Severity>Error</Severity>
+					</SeverityList>
+					<PriorityList>
+						<Priority>Low</Priority>
+						<Priority>Medium</Priority>
+						<Priority>High</Priority>
+					</PriorityList>
+					<SourceList>
+						<Source>
+							<Type>Monitor</Type>
+							<Id>$MPElement[Name="Netapp.Aggregate.Monitor"]$</Id>
+						</Source>
+						<Source>
+							<Type>Monitor</Type>
+							<Id>$MPElement[Name="Netapp.Volume.FilesUsed.Monitor.Two.State"]$</Id>
+						</Source>
+						<Source>
+							<Type>Monitor</Type>
+							<Id>$MPElement[Name="Netapp.Volume.Monitor"]$</Id>
+						</Source>
+						<Source>
+							<Type>Monitor</Type>
+							<Id>$MPElement[Name="Netapp.Volume.Monitor.PNA"]$</Id>
+						</Source>
+						<Source>
+							<Type>Monitor</Type>
+							<Id>$MPElement[Name="Netapp.Volume.Monitor.PNA.Current"]$</Id>
+						</Source>
+						<Source>
+							<Type>Monitor</Type>
+							<Id>$MPElement[Name="Windows.Computer.Netapp.Monitor.Netapp.Computer"]$</Id>
+						</Source>
+						<Source>
+							<Type>Monitor</Type>
+							<Id>$MPElement[Name="Windows.Computer.Netapp.Monitor.Netapp.Controller"]$</Id>
+						</Source>
+					</SourceList>
+					<ResolutionState>
+						<StateRange Operator="NotEquals">255</StateRange>
+					</ResolutionState>
+				</Criteria>
+				<Presentation>
+					<ColumnInfo Grouped="false" Index="0" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="22">
+						<Name>Severity</Name>
+						<Id>Severity</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="1" IsSortable="false" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="54">
+						<Name>Icon</Name>
+						<Id>Icon</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="3" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Path</Name>
+						<Id>MonitoringObjectPath</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="4" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Source</Name>
+						<Id>MonitoringObjectDisplayName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="2" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="22">
+						<Name>Maintenance Mode</Name>
+						<Id>MonitoringObjectInMaintenanceMode</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="5" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="250">
+						<Name>Name</Name>
+						<Id>Name</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="6" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Resolution State</Name>
+						<Id>ResolutionState</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="7" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="150">
+						<Name>Created</Name>
+						<Id>TimeRaised</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="8" IsSortable="true" SortIndex="0" SortOrder="Ascending" Sorted="true" Visible="true" Width="100">
+						<Name>Age</Name>
+						<Id>Age</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="9" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Type</Name>
+						<Id>Category</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="10" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Owner</Name>
+						<Id>Owner</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="11" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Priority</Name>
+						<Id>Priority</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="12" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Latency</Name>
+						<Id>Latency</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="13" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Description</Name>
+						<Id>Description</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="14" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Connector</Name>
+						<Id>ConnectorId</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="15" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Forwarding Status</Name>
+						<Id>ConnectorStatus</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="16" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Class</Name>
+						<Id>Class</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="17" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Time in State</Name>
+						<Id>TimeInState</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="18" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 1</Name>
+						<Id>CustomField1</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="19" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 2</Name>
+						<Id>CustomField2</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="20" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 3</Name>
+						<Id>CustomField3</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="21" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 4</Name>
+						<Id>CustomField4</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="22" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 5</Name>
+						<Id>CustomField5</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="23" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 6</Name>
+						<Id>CustomField6</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="24" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 7</Name>
+						<Id>CustomField7</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="25" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 8</Name>
+						<Id>CustomField8</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="26" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 9</Name>
+						<Id>CustomField9</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="27" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Custom Field 10</Name>
+						<Id>CustomField10</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="28" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Resolved By</Name>
+						<Id>ResolvedBy</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="29" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Time Resolved</Name>
+						<Id>TimeResolved</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="30" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Last State Change</Name>
+						<Id>TimeResolutionStateLastModified</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="31" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Last Modified</Name>
+						<Id>LastModified</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="32" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Last Modified By</Name>
+						<Id>LastModifiedBy</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="33" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Management Group</Name>
+						<Id>ManagementGroup</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="34" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Site</Name>
+						<Id>SiteName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="35" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Repeat Count</Name>
+						<Id>RepeatCount</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="36" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Ticket ID</Name>
+						<Id>TicketId</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="37" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>TFS Work Item ID</Name>
+						<Id>TfsWorkItemId</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="38" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>TFS Work Item Owner</Name>
+						<Id>TfsWorkItemOwner</Id>
+					</ColumnInfo>
+				</Presentation>
+			</View>
+			<View ID="Windows.Computer.Netapp.View.State.Netapp.Aggregate" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Description=Created by YHSMASTER\dsmith14admin at 2023-03-13 08:15:38 using MP Studio&lt;/Previous&gt;&lt;LastModified&gt;2023-03-13 13:44:05Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Internal" Enabled="true" Target="Windows.Computer.Netapp.Aggregate" TypeID="SC!Microsoft.SystemCenter.StateViewType" Visible="true">
+				<Category>Operations</Category>
+				<Criteria>
+					<SeverityList>
+						<Severity>Red</Severity>
+						<Severity>Yellow</Severity>
+						<Severity>Green</Severity>
+						<Severity>Unknown</Severity>
+					</SeverityList>
+				</Criteria>
+				<Presentation>
+					<ColumnInfo Grouped="false" Index="0" IsSortable="true" SortIndex="-1" SortOrder="Descending" Sorted="false" Visible="false" Width="100">
+						<Name>State</Name>
+						<Id>Windows.Computer.Netapp.Aggregate</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="1" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Maintenance Mode</Name>
+						<Id>InMaintenanceMode</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="2" IsSortable="true" SortIndex="0" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Name</Name>
+						<Id>Name</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="3" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Path</Name>
+						<Id>Path</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="4" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Display Name</Name>
+						<Id>System.Entity/DisplayName</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="5" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Aggregate</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/Aggregate</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="6" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>AggState</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/AggState</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="7" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>Available</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/Available</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="8" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>Comment</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/Comment</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="9" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="false" Width="100">
+						<Name>KeyA</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/KeyA</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="10" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>NcController</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/NcController</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="11" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>TotalSize</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/TotalSize</Id>
+					</ColumnInfo>
+					<ColumnInfo Grouped="false" Index="12" IsSortable="true" SortIndex="-1" SortOrder="Ascending" Sorted="false" Visible="true" Width="100">
+						<Name>UsedPct</Name>
+						<Id>Windows.Computer.Netapp.Aggregate/UsedPct</Id>
+					</ColumnInfo>
+				</Presentation>
+			</View>
+		</Views>
+		<Folders>
+			<Folder ID="Windows.Computer.Netapp.Folders" Accessibility="Internal" ParentFolder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+		</Folders>
+		<FolderItems>
+			<FolderItem ElementID="Windows.Computer.Netapp.View.State.Proxy.Computer" ID="Windows.Computer.Netapp.View.State.Proxy.Computer.FolderItem" Folder="Windows.Computer.Netapp.Folders" />
+			<FolderItem ElementID="Windows.Computer.Netapp.View.State.Netapp.Controller" ID="Windows.Computer.Netapp.View.State.Netapp.Controller.FolderItem" Folder="Windows.Computer.Netapp.Folders" />
+			<FolderItem ElementID="Windows.Computer.Netapp.View.State.Netapp.Volumes" ID="Windows.Computer.Netapp.View.State.Netapp.Volumes.FolderItem" Folder="Windows.Computer.Netapp.Folders" />
+			<FolderItem ElementID="Windows.Computer.Netapp.View.Alert.Netapp.Volume" ID="Windows.Computer.Netapp.View.Alert.Netapp.Volume.FolderItem" Folder="Windows.Computer.Netapp.Folders" />
+			<FolderItem ElementID="Windows.Computer.Netapp.View.State.Netapp.Aggregate" ID="Windows.Computer.Netapp.View.State.Netapp.Aggregate.FolderItem" Folder="Windows.Computer.Netapp.Folders" />
+		</FolderItems>
+		<StringResources>
+			<StringResource ID="Windows.Computer.Netapp.Monitor.Netapp.Controller.AlertMessage" />
+			<StringResource ID="Windows.Computer.Netapp.Monitor.Netapp.Computer.AlertMessage" />
+			<StringResource ID="Netapp.Volume.Monitor.AlertMessage" />
+			<StringResource ID="Netapp.Volume.FilesUsed.Monitor.Two.State.AlertMessage" />
+			<StringResource ID="Netapp.Volume.Monitor.PNA.AlertMessage" />
+			<StringResource ID="Netapp.Volume.Monitor.PNA.Current.AlertMessage" />
+			<StringResource ID="Netapp.Aggregate.Monitor.AlertMessage" />
+		</StringResources>
+	</Presentation>
+	<LanguagePacks>
+		<LanguagePack ID="ENU" IsDefault="true">
+			<DisplayStrings>
+				<DisplayString ElementID="Netapp.Aggregate.Monitor">
+					<Name>Netapp Aggregate Monitor</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Aggregate.Monitor.AlertMessage">
+					<Name>Netapp Aggregate Monitor: Failure</Name>
+					<Description>Netapp Volume Monitor: detected a bad condition
+              State: {0}
+              Aggregate: {1}
+              Free Space: {2} TB
+              Used Percent: {3}
+            </Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Aggregate.Monitor" SubElementID="ErrorCondition">
+					<Name>Error Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Aggregate.Monitor" SubElementID="GoodCondition">
+					<Name>Good Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Aggregate.Monitor" SubElementID="WarnCondition">
+					<Name>Warn Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.FilesUsed.Monitor.Two.State">
+					<Name>Netapp Volume Files Used Monitor</Name>
+					<Description>Powershell 2 state monitor</Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.FilesUsed.Monitor.Two.State.AlertMessage">
+					<Name>Netapp Volume Files Used Monitor: Failure</Name>
+					<Description>
+              Netapp Volume Files Used Monitor: detected a bad condition
+              Result: {0}
+              Volume: {1}
+              Total Files: {2}
+              Used Files: {3}
+              Used Files Percent: {4}
+            </Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.FilesUsed.Monitor.Two.State" SubElementID="BadCondition">
+					<Name>Bad Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.FilesUsed.Monitor.Two.State" SubElementID="GoodCondition">
+					<Name>Good Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor">
+					<Name>Netapp Volume Monitor</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.AlertMessage">
+					<Name>Netapp Volume Monitor: Failure</Name>
+					<Description>Netapp Volume Monitor: detected a bad condition
+              State: {0}
+              Volume: {1}
+              Free Space: {2} GB
+              Used Percent: {3}
+            </Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA">
+					<Name>OLD PACS PNA Netapp Volume Monitor (Depricrated)</Name>
+					<Description>Monitor the Netapp PNA volumes for the PACS team and generate Remedy Incidents</Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.AlertMessage">
+					<Name>ISPACS-2 PNA Netapp Volume Monitor: Failure</Name>
+					<Description>ISPACS-2 PNA Netapp Volume Monitor: detected a bad condition
+              State: {0}
+              Volume: {1}
+              Free Space: {2}
+              Used Percent: {3}
+            </Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.Current">
+					<Name>ISPACS-2 PNA Netapp Volume Monitor</Name>
+					<Description>Monitor the Netapp PNA volumes for the PACS team and generate Remedy Incidents</Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.Current.AlertMessage">
+					<Name>ISPACS-2 PNA Netapp Volume Monitor: Failure</Name>
+					<Description>ISPACS-2 PNA Netapp Volume Monitor: detected a bad condition
+              State: {0}
+              Volume: {1}
+              Free Space: {2}
+              Used Percent: {3}
+            </Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.Current" SubElementID="ErrorCondition">
+					<Name>Error Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.Current" SubElementID="GoodCondition">
+					<Name>Good Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.Current" SubElementID="WarnCondition">
+					<Name>Warn Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.Group">
+					<Name>WSH ISPACS PNA Volumes</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA.Group.DiscoveryRule">
+					<Name>Populate WSH ISPACS PNA Volumes</Name>
+					<Description>This discovery rule populates the group 'WSH ISPACS PNA Volumes'</Description>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA" SubElementID="ErrorCondition">
+					<Name>Error Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA" SubElementID="GoodCondition">
+					<Name>Good Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor.PNA" SubElementID="WarnCondition">
+					<Name>Warn Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor" SubElementID="ErrorCondition">
+					<Name>Error Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor" SubElementID="GoodCondition">
+					<Name>Good Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Netapp.Volume.Monitor" SubElementID="WarnCondition">
+					<Name>Warn Condition</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp">
+					<Name>Windows.Computer.Netapp </Name>
+					<Description>NetApp Discovery Monitoring</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate">
+					<Name>NetApp Aggregate Class</Name>
+					<Description>Discovery the Netapp Aggregates. Space in GB</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="Aggregate">
+					<Name>Aggregate</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="AggState">
+					<Name>AggState</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="Available">
+					<Name>Available</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="Comment">
+					<Name>Comment</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="KeyA">
+					<Name>KeyA</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="NcController">
+					<Name>NcController</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="TotalSize">
+					<Name>TotalSize</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Aggregate" SubElementID="UsedPct">
+					<Name>UsedPct</Name>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Computer">
+					<Name>NetApp Computer Class</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Computer" SubElementID="Controllers">
+					<Name>Controllers</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Computer" SubElementID="NodeName">
+					<Name>NodeName</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Computer" SubElementID="vol_pna_IROB">
+					<Name>vol_pna_IROB</Name>
+					<Description>PNA volume to monitor at the IROB</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Computer" SubElementID="vol_pna_WOC">
+					<Name>vol_pna_WOC</Name>
+					<Description>PNA volume to monitor at the WOC</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller">
+					<Name>NetApp Controller Class</Name>
+					<Description>Discovery the Netapp Controllers via Registery</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller" SubElementID="ClusterName">
+					<Name>ClusterName</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller" SubElementID="Comment">
+					<Name>Comment</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller" SubElementID="ComputerName">
+					<Name>ComputerName</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller" SubElementID="IpAddress">
+					<Name>IpAddress</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller" SubElementID="KeyC">
+					<Name>KeyC</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller" SubElementID="Ontapi">
+					<Name>Ontapi</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controllers.Relationship">
+					<Name>Netapp Computer Controller Relationship</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Controller" SubElementID="Version">
+					<Name>Version</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Discover.Netapp.Aggregate">
+					<Name>Discover Netapp Aggregate</Name>
+					<Description>Discover netapp Aggregate via a powershell script.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Discover.Netapp.Aggregate.Relationships">
+					<Name>Discover Netapp Aggregate Relationships</Name>
+					<Description>Discover netapp Aggregate relationships via a powershell script.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Discover.Netapp.Comptuer.Proxy">
+					<Name>Discover Proxy Computer</Name>
+					<Description>Discover Windows proxy computer</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Discover.Netapp.Controller.Relationship">
+					<Name>Discover Netapp Controller Relationships</Name>
+					<Description>Discover the controller relationship</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Discover.Netapp.Controllers">
+					<Name>Discover Netapp Controllers</Name>
+					<Description>Discover netapp controllers via a powershell script.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Discover.Netapp.Volume.Relationships">
+					<Name>Discover Netapp Volume Relationships</Name>
+					<Description>Discover netapp volume relationships via a powershell script.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Discover.Netapp.Volumes">
+					<Name>Discover Netapp Volumes</Name>
+					<Description>Discover netapp volumes via a powershell script.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Folders">
+					<Name>Netapp Discovery Monitor</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Computer">
+					<Name>Monitor Netapp Computer Proxy</Name>
+					<Description>Description for the new unit monitor.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Computer.AlertMessage">
+					<Name>Netapp Computer proxy Not Reachable</Name>
+					<Description>Netapp Computer Proxy not reachable monitor</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Computer" SubElementID="ConditionFalse">
+					<Name>ConditionFalse</Name>
+					<Description>ConditionFalse</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Computer" SubElementID="ConditionTrue">
+					<Name>ConditionTrue</Name>
+					<Description>ConditionTrue</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Controller">
+					<Name>Monitor Netapp Computer Proxy</Name>
+					<Description>Description for the new unit monitor.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Controller.AlertMessage">
+					<Name>Netapp Controller Not Reachable</Name>
+					<Description>Netapp Controller not reachable monitor</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Controller" SubElementID="ConditionFalse">
+					<Name>ConditionFalse</Name>
+					<Description>ConditionFalse</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Monitor.Netapp.Controller" SubElementID="ConditionTrue">
+					<Name>ConditionTrue</Name>
+					<Description>ConditionTrue</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.View.Alert.Netapp.Volume">
+					<Name>Netapp Alerts</Name>
+					<Description>Display the NetApp Volume Class Alerts</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.View.State.Netapp.Aggregate">
+					<Name>View State Netapp Aggregate</Name>
+					<Description>View Netapp Aggregates</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.View.State.Netapp.Controller">
+					<Name>View Netapp Clusters</Name>
+					<Description>View Netapp Clusters</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.View.State.Netapp.Volumes">
+					<Name>View Netapp Volumes</Name>
+					<Description>View Netapp Volumes</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.View.State.Proxy.Computer">
+					<Name>View Netapp Computer Proxy</Name>
+					<Description>View the proxy server</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume">
+					<Name>NetApp Volume Class</Name>
+					<Description>Discover the volumes for the controllers.  Space in GB</Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.NetApp.Volume.Relationship">
+					<Name>NetApp Controller Volume Relationship</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="Aggregate">
+					<Name>Aggregate</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="Available">
+					<Name>Available</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="Comment">
+					<Name>Comment</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="Dedupe">
+					<Name>Dedupe</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="EncryptSpecified">
+					<Name>EncryptSpecified</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="FilesTotal">
+					<Name>FilesTotal</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="FilesUsed">
+					<Name>FilesUsed</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="IsInfiniteVolume">
+					<Name>IsInfiniteVolume</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="JunctionPath">
+					<Name>JunctionPath</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="KeyV">
+					<Name>KeyV</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="NcController">
+					<Name>NcController</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="Node">
+					<Name>Node</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="TotalSize">
+					<Name>TotalSize</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="Used">
+					<Name>Used</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="VolState">
+					<Name>VolumeState</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="VolumeName">
+					<Name>VolumeName</Name>
+					<Description></Description>
+				</DisplayString>
+				<DisplayString ElementID="Windows.Computer.Netapp.Volume" SubElementID="Vserver">
+					<Name>Vserver</Name>
+					<Description></Description>
+				</DisplayString>
+			</DisplayStrings>
+		</LanguagePack>
+	</LanguagePacks>
+</ManagementPack>

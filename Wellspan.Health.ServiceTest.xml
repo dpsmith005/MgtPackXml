@@ -1,0 +1,258 @@
+<ManagementPack ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="1.1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<Manifest>
+		<Identity>
+			<ID>Wellspan.Health.ServiceTest</ID>
+			<Version>1.0.0.2</Version>
+		</Identity>
+		<Name>Wellspan Health ServiceTest</Name>
+		<References>
+			<Reference Alias="SCInternal">
+				<ID>Microsoft.SystemCenter.Internal</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SC">
+				<ID>Microsoft.SystemCenter.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Windows">
+				<ID>Microsoft.Windows.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Health">
+				<ID>System.Health.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="System">
+				<ID>System.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Performance">
+				<ID>System.Performance.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="WSHregistryExtended">
+				<ID>WSHregistryExtended</ID>
+				<Version>20.8.21.9</Version>
+				<PublicKeyToken>bc1d1c59e090202d</PublicKeyToken>
+			</Reference>
+			<Reference Alias="ProcessMonitoringLibrary">
+				<ID>Microsoft.SystemCenter.ProcessMonitoring.Library</ID>
+				<Version>7.2.11719.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+		</References>
+	</Manifest>
+	<Monitoring>
+		<Monitors>
+			<UnitMonitor ID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.AppVClient.Service.Monitor" Comment="&lt;Silect&gt;&lt;Op&gt;Created&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous/&gt;&lt;LastModified&gt;2021-02-04 15:36:15Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.OperatingSystem" ParentMonitorID="WSHregistryExtended!AggregateMonitorWSH" Remotable="true" Priority="Normal" TypeID="Windows!Microsoft.Windows.CheckNTServiceStateMonitorType" ConfirmDelivery="false">
+				<Category>Custom</Category>
+				<AlertSettings AlertMessage="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.AppVClient.Service.Monitor.Alert.Message">
+					<AlertOnState>Error</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='Name']$</AlertParameter1>
+						<AlertParameter2>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</AlertParameter2>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="Running" MonitorTypeStateID="Running" HealthState="Success" />
+					<OperationalState ID="NotRunning" MonitorTypeStateID="NotRunning" HealthState="Error" />
+				</OperationalStates>
+				<Configuration>
+					<ComputerName>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/NetworkName$</ComputerName>
+					<ServiceName>AppVClient</ServiceName>
+					<CheckStartupType />
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.Spooler.Service.Monitor" Comment="&lt;Silect&gt;&lt;Op&gt;Created&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous/&gt;&lt;LastModified&gt;2021-02-02 21:29:56Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.OperatingSystem" ParentMonitorID="WSHregistryExtended!AggregateMonitorWSH" Remotable="true" Priority="Normal" TypeID="Windows!Microsoft.Windows.CheckNTServiceStateMonitorType" ConfirmDelivery="false">
+				<Category>Custom</Category>
+				<AlertSettings AlertMessage="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.Spooler.Service.Monitor.Alert.Message">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='Name']$</AlertParameter1>
+						<AlertParameter2>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</AlertParameter2>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="Running" MonitorTypeStateID="Running" HealthState="Success" />
+					<OperationalState ID="NotRunning" MonitorTypeStateID="NotRunning" HealthState="Warning" />
+				</OperationalStates>
+				<Configuration>
+					<ComputerName>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/NetworkName$</ComputerName>
+					<ServiceName>Spooler</ServiceName>
+					<CheckStartupType />
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.spoolsv.exe.Required.Process.Monitor" Comment="&lt;Silect&gt;&lt;Op&gt;Created&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous/&gt;&lt;LastModified&gt;2021-02-02 21:25:29Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.OperatingSystem" ParentMonitorID="WSHregistryExtended!AggregateMonitorWSH" Remotable="true" Priority="Normal" TypeID="ProcessMonitoringLibrary!Microsoft.SystemCenter.Process.ProcessInstanceCountMonitorType" ConfirmDelivery="false">
+				<Category>Custom</Category>
+				<AlertSettings AlertMessage="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.spoolsv.exe.Required.Process.Monitor.Alert.Message">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data[Default='0']/Context/DataItem/Item0Context/DataItem/ProcessInformations/ProcessInformation[ProcessName='spoolsv.exe']/ActiveInstanceCount$</AlertParameter1>
+						<AlertParameter2>$Data[Default='spoolsv.exe']/Context/DataItem/Item0Context/DataItem/ProcessInformations/ProcessInformation[ProcessName='spoolsv.exe']/ProcessName$</AlertParameter2>
+						<AlertParameter3>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</AlertParameter3>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="InsideRangeState" MonitorTypeStateID="InsideRangeState" HealthState="Success" />
+					<OperationalState ID="OutsideRangeState" MonitorTypeStateID="OutsideRangeState" HealthState="Warning" />
+				</OperationalStates>
+				<Configuration>
+					<ProcessName>spoolsv.exe</ProcessName>
+					<Frequency>60</Frequency>
+					<MinInstanceCount>1</MinInstanceCount>
+					<MaxInstanceCount>5</MaxInstanceCount>
+					<InstanceCountOutOfRangeTimeThresholdInSeconds>300</InstanceCountOutOfRangeTimeThresholdInSeconds>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="WSH.SCP_IS.Axiaadvd.Service.Monitor" Accessibility="Public" Enabled="false" Target="Windows!Microsoft.Windows.Computer" ParentMonitorID="WSHregistryExtended!AggregateMonitorWSH" Remotable="true" Priority="Normal" TypeID="Windows!Microsoft.Windows.CheckNTServiceStateMonitorType" ConfirmDelivery="false">
+				<Category>Custom</Category>
+				<AlertSettings AlertMessage="WSH.SCP_IS.Axiaadvd.Service.Monitor.Alert.Message">
+					<AlertOnState>Error</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>Error</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='Name']$</AlertParameter1>
+						<AlertParameter2>$Target/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</AlertParameter2>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="Running" MonitorTypeStateID="Running" HealthState="Success" />
+					<OperationalState ID="NotRunning" MonitorTypeStateID="NotRunning" HealthState="Error" />
+				</OperationalStates>
+				<Configuration>
+					<ComputerName>$Target/Property[Type="Windows!Microsoft.Windows.Computer"]/NetworkName$</ComputerName>
+					<ServiceName>Axiaadvd</ServiceName>
+					<CheckStartupType>true</CheckStartupType>
+				</Configuration>
+			</UnitMonitor>
+			<UnitMonitor ID="WSH.TESTkh.DiscoverMountPoints.Service.Monitor" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" ParentMonitorID="Health!System.Health.AvailabilityState" Remotable="true" Priority="Normal" TypeID="Windows!Microsoft.Windows.CheckNTServiceStateMonitorType" ConfirmDelivery="false">
+				<Category>AvailabilityHealth</Category>
+				<AlertSettings AlertMessage="WSH.TESTkh.DiscoverMountPoints.Service.Monitor.AlertMessage">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>Error</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data/Context/Property[@Name='Name']$</AlertParameter1>
+						<AlertParameter2>$Target/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</AlertParameter2>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="Running" MonitorTypeStateID="Running" HealthState="Success" />
+					<OperationalState ID="NotRunning" MonitorTypeStateID="NotRunning" HealthState="Warning" />
+				</OperationalStates>
+				<Configuration>
+					<ComputerName />
+					<ServiceName>Axiaadvd</ServiceName>
+					<CheckStartupType />
+				</Configuration>
+			</UnitMonitor>
+		</Monitors>
+	</Monitoring>
+	<Presentation>
+		<StringResources>
+			<StringResource ID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.spoolsv.exe.Required.Process.Monitor.Alert.Message" />
+			<StringResource ID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.Spooler.Service.Monitor.Alert.Message" />
+			<StringResource ID="WSH.SCP_IS.Axiaadvd.Service.Monitor.Alert.Message" />
+			<StringResource ID="WSH.TESTkh.DiscoverMountPoints.Service.Monitor.AlertMessage" />
+			<StringResource ID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.AppVClient.Service.Monitor.Alert.Message" />
+		</StringResources>
+	</Presentation>
+	<LanguagePacks>
+		<LanguagePack ID="ENU" IsDefault="true">
+			<DisplayStrings>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest">
+					<Name>Wellspan Health ServiceTest</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-02-02 16:20:46 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.AppVClient.Service.Monitor">
+					<Name>WS-5 test service down</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-02-04 10:32:52 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.AppVClient.Service.Monitor.Alert.Message">
+					<Name>WS-5 test service down: Failure</Name>
+					<Description>Service {0} failure on {1}.
+Please see the alert context for details.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.AppVClient.Service.Monitor" SubElementID="NotRunning">
+					<Name>Service is not running</Name>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.AppVClient.Service.Monitor" SubElementID="Running">
+					<Name>Service is running</Name>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.Spooler.Service.Monitor">
+					<Name>Service Monitor for Print Spooler Service</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-02-02 16:29:24 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.Spooler.Service.Monitor.Alert.Message">
+					<Name>Service Monitor for Print Spooler Service: Failure</Name>
+					<Description>Service {0} failure on {1}.
+Please see the alert context for details.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.Spooler.Service.Monitor" SubElementID="NotRunning">
+					<Name>Service is not running</Name>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.Spooler.Service.Monitor" SubElementID="Running">
+					<Name>Service is running</Name>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.spoolsv.exe.Required.Process.Monitor">
+					<Name>Process Monitor spoolsv exe</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-02-02 16:23:24 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.spoolsv.exe.Required.Process.Monitor.Alert.Message">
+					<Name>Process Monitor spoolsv exe: Failure</Name>
+					<Description>There are {0} instances of process {1} running on {2}. Should be between 1 and 5 instances.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.spoolsv.exe.Required.Process.Monitor" SubElementID="InsideRangeState">
+					<Name>Process instance count is within limits</Name>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.ServiceTest.Microsoft.Windows.OperatingSystem.spoolsv.exe.Required.Process.Monitor" SubElementID="OutsideRangeState">
+					<Name>Process instance count is outside limits</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SCP_IS.Axiaadvd.Service.Monitor">
+					<Name>OPS-2-1000 SCP IS-5 Axiaadvd - Service Down Axiaadvd</Name>
+					<Description>Monitor EPIC Axiaadvd Service</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SCP_IS.Axiaadvd.Service.Monitor.Alert.Message">
+					<Name>OPS-2-1000 SCP IS-5 Axiaadvd - Service Down Axiaadvd</Name>
+					<Description>The {0} service on computer {1}  has stopped running</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SCP_IS.Axiaadvd.Service.Monitor" SubElementID="NotRunning">
+					<Name>Service is not running</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SCP_IS.Axiaadvd.Service.Monitor" SubElementID="Running">
+					<Name>Service is running</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.TESTkh.DiscoverMountPoints.Service.Monitor">
+					<Name>WSH TESTkh Axiaadvd Service Monitor</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.TESTkh.DiscoverMountPoints.Service.Monitor.AlertMessage">
+					<Name>TESTkh Axiaadvd service is not running</Name>
+					<Description>Service {0} is not running on {1}</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.TESTkh.DiscoverMountPoints.Service.Monitor" SubElementID="NotRunning">
+					<Name>Not Running</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.TESTkh.DiscoverMountPoints.Service.Monitor" SubElementID="Running">
+					<Name>Running</Name>
+				</DisplayString>
+			</DisplayStrings>
+		</LanguagePack>
+	</LanguagePacks>
+</ManagementPack>

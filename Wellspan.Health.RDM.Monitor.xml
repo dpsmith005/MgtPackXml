@@ -1,0 +1,225 @@
+<ManagementPack ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="1.1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<Manifest>
+		<Identity>
+			<ID>Wellspan.Health.RDM.Monitor</ID>
+			<Version>21.1.20.4</Version>
+		</Identity>
+		<Name>Wellspan Health RDM Monitor</Name>
+		<References>
+			<Reference Alias="SCInternal">
+				<ID>Microsoft.SystemCenter.Internal</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SC">
+				<ID>Microsoft.SystemCenter.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Windows">
+				<ID>Microsoft.Windows.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Health">
+				<ID>System.Health.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="System">
+				<ID>System.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Performance">
+				<ID>System.Performance.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SCDW">
+				<ID>Microsoft.SystemCenter.DataWarehouse.Library</ID>
+				<Version>7.2.11719.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+		</References>
+	</Manifest>
+	<TypeDefinitions>
+		<EntityTypes>
+			<ClassTypes>
+				<ClassType ID="WSH.MountPoints.DiscoverMountPoints.Class" Accessibility="Public" Abstract="false" Base="Windows!Microsoft.Windows.LocalApplication" Hosted="true" Singleton="false" Extension="false">
+					<Property ID="Capacity" Type="int" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Caption" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="FreeSpace" Type="int" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Label" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+					<Property ID="Name" Type="string" AutoIncrement="false" Key="false" CaseSensitive="false" MaxLength="256" MinLength="0" Required="false" Scale="0" />
+				</ClassType>
+			</ClassTypes>
+		</EntityTypes>
+	</TypeDefinitions>
+	<Monitoring>
+		<Discoveries>
+			<Discovery ID="WSH.MountPoints.DiscoverMountPoints.Class.Discovery" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" ConfirmDelivery="false" Remotable="true" Priority="Normal">
+				<Category>Discovery</Category>
+				<DiscoveryTypes>
+					<DiscoveryClass TypeID="WSH.MountPoints.DiscoverMountPoints.Class">
+						<Property TypeID="WSH.MountPoints.DiscoverMountPoints.Class" PropertyID="Label" />
+						<Property TypeID="WSH.MountPoints.DiscoverMountPoints.Class" PropertyID="Name" />
+						<Property TypeID="WSH.MountPoints.DiscoverMountPoints.Class" PropertyID="Caption" />
+						<Property TypeID="WSH.MountPoints.DiscoverMountPoints.Class" PropertyID="FreeSpace" />
+						<Property TypeID="WSH.MountPoints.DiscoverMountPoints.Class" PropertyID="Capacity" />
+					</DiscoveryClass>
+				</DiscoveryTypes>
+				<DataSource ID="DS" TypeID="Windows!Microsoft.Windows.WmiProviderWithClassSnapshotDataMapper">
+					<NameSpace>root\cimv2</NameSpace>
+					<Query>SELECT * FROM Win32_Volume where DriveType=3 AND DriveLetter IS NULL AND NOT Caption LIKE '%Volume%'</Query>
+					<Frequency>14400</Frequency>
+					<ClassId>$MPElement[Name="WSH.MountPoints.DiscoverMountPoints.Class"]$</ClassId>
+					<InstanceSettings>
+						<Settings>
+							<Setting>
+								<Name>$MPElement[Name="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Name>
+								<Value>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="System!System.Entity"]/DisplayName$</Name>
+								<Value>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</Value>
+							</Setting>
+							<!-- If you have additional class properties you want to provide values from WMI add them here as additional instance settings. -->
+							<Setting>
+								<Name>$MPElement[Name="WSH.MountPoints.DiscoverMountPoints.Class"]/Label$</Name>
+								<Value>$Data/Property[@Name='Label']$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="WSH.MountPoints.DiscoverMountPoints.Class"]/Name$</Name>
+								<Value>$Data/Property[@Name='Name']$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="WSH.MountPoints.DiscoverMountPoints.Class"]/Caption$</Name>
+								<Value>$Data/Property[@Name='Caption']$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="WSH.MountPoints.DiscoverMountPoints.Class"]/Capacity$</Name>
+								<Value>$Data/Property[@Name='Capacity']$</Value>
+							</Setting>
+							<Setting>
+								<Name>$MPElement[Name="WSH.MountPoints.DiscoverMountPoints.Class"]/FreeSpace$</Name>
+								<Value>$Data/Property[@Name='FreeSpace']$</Value>
+							</Setting>
+						</Settings>
+					</InstanceSettings>
+				</DataSource>
+			</Discovery>
+		</Discoveries>
+		<Rules>
+			<Rule ID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor.CollectForMonitor" Comment="&lt;Silect&gt;&lt;Op&gt;Created&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous/&gt;&lt;LastModified&gt;2021-01-20 20:57:13Z&lt;/LastModified&gt;&lt;/Silect&gt;" Enabled="true" Target="WSH.MountPoints.DiscoverMountPoints.Class" ConfirmDelivery="false" Remotable="true" Priority="Normal" DiscardLevel="100">
+				<Category>PerformanceCollection</Category>
+				<DataSources>
+					<DataSource ID="System.Performance.OptimizedDataProvider" TypeID="Performance!System.Performance.OptimizedDataProvider">
+						<ComputerName>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/NetworkName$</ComputerName>
+						<CounterName>% Free Space</CounterName>
+						<ObjectName>LogicalDisk</ObjectName>
+						<InstanceName />
+						<AllInstances>true</AllInstances>
+						<Frequency>300</Frequency>
+						<Tolerance>0</Tolerance>
+						<ToleranceType>Absolute</ToleranceType>
+						<MaximumSampleSeparation>1</MaximumSampleSeparation>
+					</DataSource>
+				</DataSources>
+				<WriteActions>
+					<WriteAction ID="Microsoft.SystemCenter.CollectPerformanceData" TypeID="SC!Microsoft.SystemCenter.CollectPerformanceData" />
+					<WriteAction ID="Microsoft.SystemCenter.DataWarehouse.PublishPerformanceData" TypeID="SCDW!Microsoft.SystemCenter.DataWarehouse.PublishPerformanceData" />
+				</WriteActions>
+			</Rule>
+		</Rules>
+		<Monitors>
+			<UnitMonitor ID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor" Comment="&lt;Silect&gt;&lt;Op&gt;Created&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous/&gt;&lt;LastModified&gt;2021-01-20 20:57:13Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="WSH.MountPoints.DiscoverMountPoints.Class" ParentMonitorID="Health!System.Health.PerformanceState" Remotable="true" Priority="Normal" TypeID="Performance!System.Performance.PerformanceDSBased.AverageDoubleThreshold" ConfirmDelivery="false">
+				<Category>PerformanceHealth</Category>
+				<AlertSettings AlertMessage="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor.Alert.Message">
+					<AlertOnState>Warning</AlertOnState>
+					<AutoResolve>true</AutoResolve>
+					<AlertPriority>Normal</AlertPriority>
+					<AlertSeverity>MatchMonitorHealth</AlertSeverity>
+					<AlertParameters>
+						<AlertParameter1>$Data[Default='None']/Context/InstanceName$</AlertParameter1>
+						<AlertParameter2>$Data/Context/ObjectName$</AlertParameter2>
+						<AlertParameter3>$Data/Context/CounterName$</AlertParameter3>
+						<AlertParameter4>$Data/Context/Value$</AlertParameter4>
+						<AlertParameter5>$Data/Context/TimeSampled$</AlertParameter5>
+					</AlertParameters>
+				</AlertSettings>
+				<OperationalStates>
+					<OperationalState ID="UnderThreshold1" MonitorTypeStateID="UnderThreshold1" HealthState="Success" />
+					<OperationalState ID="OverThreshold1UnderThreshold2" MonitorTypeStateID="OverThreshold1UnderThreshold2" HealthState="Warning" />
+					<OperationalState ID="OverThreshold2" MonitorTypeStateID="OverThreshold2" HealthState="Error" />
+				</OperationalStates>
+				<Configuration>
+					<ComputerName>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/NetworkName$</ComputerName>
+					<CounterName>% Free Space</CounterName>
+					<ObjectName>LogicalDisk</ObjectName>
+					<InstanceName />
+					<AllInstances>true</AllInstances>
+					<Frequency>300</Frequency>
+					<NumSamples>3</NumSamples>
+					<Threshold1>5</Threshold1>
+					<Threshold2>10</Threshold2>
+				</Configuration>
+			</UnitMonitor>
+		</Monitors>
+		<Overrides>
+			<DiscoveryConfigurationOverride ID="Override.For.WSH.MountPoints.DiscoverMountPoints.Class.Discovery.Context.WindowsServerOperatingSystem.Property.Frequency.1c9ff169b36f42ef86710deb0867b09c" Comment="&lt;Silect&gt;&lt;Op&gt;Created&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous/&gt;&lt;LastModified&gt;2021-01-20 21:01:01Z&lt;/LastModified&gt;&lt;/Silect&gt;" Context="Windows!Microsoft.Windows.Server.OperatingSystem" Enforced="false" Discovery="WSH.MountPoints.DiscoverMountPoints.Class.Discovery" Parameter="Frequency" Module="DS">
+				<Value>900</Value>
+			</DiscoveryConfigurationOverride>
+		</Overrides>
+	</Monitoring>
+	<Presentation>
+		<StringResources>
+			<StringResource ID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor.Alert.Message" />
+		</StringResources>
+	</Presentation>
+	<LanguagePacks>
+		<LanguagePack ID="ENU" IsDefault="true">
+			<DisplayStrings>
+				<DisplayString ElementID="Override.For.WSH.MountPoints.DiscoverMountPoints.Class.Discovery.Context.WindowsServerOperatingSystem.Property.Frequency.1c9ff169b36f42ef86710deb0867b09c">
+					<Name>Override For WSH MountPoints DiscoverMountPoints Class Discovery Context WindowsServerOperatingSystem Property Frequency 1c9ff169b36f42ef86710deb0867b09c</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-01-20 16:00:48 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.RDM.Monitor">
+					<Name>Wellspan Health RDM Monitor </Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-01-20 14:47:13 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor">
+					<Name>WSH MountPoints DiscoverMountPoints Class Percent Free Space Performance Monitor</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-01-20 15:56:36 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor.Alert.Message">
+					<Name>WSH MountPoints DiscoverMountPoints Class Percent Free Space Performance Monitor: Failure</Name>
+					<Description>Instance {0}
+Object {1}
+Counter {2}
+Has value {3}
+At time {4}</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor.CollectForMonitor">
+					<Name>WSH MountPoints DiscoverMountPoints Class Percent Free Space Performance Monitor Collect For Monitor</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2021-01-20 15:56:36 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor" SubElementID="OverThreshold1UnderThreshold2">
+					<Name>OverThreshold1UnderThreshold2</Name>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor" SubElementID="OverThreshold2">
+					<Name>OverThreshold2</Name>
+				</DisplayString>
+				<DisplayString ElementID="Wellspan.Health.RDM.Monitor.WSH.MountPoints.DiscoverMountPoints.Class.Percent_Free_Space.Performance.Monitor" SubElementID="UnderThreshold1">
+					<Name>UnderThreshold1</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.MountPoints.DiscoverMountPoints.Class">
+					<Name>WSH MountPoints DiscoverMountPoints Class</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.MountPoints.DiscoverMountPoints.Class.Discovery">
+					<Name>WSH MountPoints DiscoverMountPoints Class Discovery</Name>
+				</DisplayString>
+			</DisplayStrings>
+		</LanguagePack>
+	</LanguagePacks>
+</ManagementPack>

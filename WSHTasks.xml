@@ -1,0 +1,750 @@
+<ManagementPack ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="2.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<Manifest>
+		<Identity>
+			<ID>WSHTasks</ID>
+			<Version>20.8.24.51</Version>
+		</Identity>
+		<Name>WSH Tasks</Name>
+		<References>
+			<Reference Alias="MST">
+				<ID>Microsoft.SystemCenter.TaskTemplates</ID>
+				<Version>10.19.10050.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="WSHRegistryExtended">
+				<ID>WSHregistryExtended</ID>
+				<Version>20.8.21.9</Version>
+				<PublicKeyToken>bc1d1c59e090202d</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Windows">
+				<ID>Microsoft.Windows.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="System">
+				<ID>System.Library</ID>
+				<Version>7.5.8501.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Health">
+				<ID>System.Health.Library</ID>
+				<Version>7.0.8443.6</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SCInternal">
+				<ID>Microsoft.SystemCenter.Internal</ID>
+				<Version>7.0.8437.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="SC">
+				<ID>Microsoft.SystemCenter.Library</ID>
+				<Version>7.0.8437.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+			<Reference Alias="Performance">
+				<ID>System.Performance.Library</ID>
+				<Version>7.0.8437.0</Version>
+				<PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+			</Reference>
+		</References>
+	</Manifest>
+	<TypeDefinitions>
+		<ModuleTypes>
+			<WriteActionModuleType ID="WSH.LocationRegistry.Set_Location_Registry.Task.WA" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="Location" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="Location" Selector="$Config/Location$" ParameterType="string" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<WriteAction ID="PSWA" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+								<ScriptName>WSH.LocationRegistry.Set Location Registry.Task.WA.ps1</ScriptName>
+								<ScriptBody>
+                        #=================================================================================
+                        #  Script to execute a task in PowerShell
+                        #=================================================================================
+                        param($Location)				  
+                        #=================================================================================
+                        # Constants section - modify stuff here:
+      
+                        # Assign script name variable for use in event logging
+                        $ScriptName = "WSH.LocationRegistry.Set Location Registry.Task.WA.ps1"
+                        #=================================================================================
+      
+                        # Gather script start time
+                        $StartTime = Get-Date
+      
+                        # Gather who the script is running as
+                        $whoami = whoami
+      
+                        #Load the MOMScript API and discovery propertybag
+                        $momapi = New-Object -comObject "Mom.ScriptAPI"
+      
+                        #Log script event that we are starting task
+                        $momapi.LogScriptEvent($ScriptName,6667,0, "Starting script task.  Running as ($whoami)")
+      
+                        # Begin Main Script
+                        #=================================================================================
+                        Write-Host "PowerShell script executed"
+      				  Write-Host "Location: " $Location
+      				  $registryPath = "hklm:\software\wsh"
+      				  if (test-path $registryPath -ea 0) {"WSH Key exists"} else {new-item $registryPath}
+      				  New-ItemProperty -Path $registryPath -Name "Location" -Value $Location -PropertyType string -Force  | Out-Null
+                        #=================================================================================				  
+      
+                        # Log an event for script ending and total execution time.
+                        $EndTime = Get-Date
+                        $ScriptTime = ($EndTime - $StartTime).TotalSeconds
+                        $momapi.LogScriptEvent($ScriptName,6667,0,"`n Script has completed. `n Runtime was ($ScriptTime) seconds.")
+                      </ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>Location</Name>
+										<Value>$Config/Location$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PSWA" />
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.BaseData</OutputType>
+				<InputType>System!System.BaseData</InputType>
+			</WriteActionModuleType>
+			<WriteActionModuleType ID="WSH.ApplicationRegistry.Set_Application_Registry.Task.WA" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="Application" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="Application" Selector="$Config/Application$" ParameterType="string" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<WriteAction ID="PSWA" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+								<ScriptName>WSH.ApplicationRegistry.Set Application Registry.Task.WA.ps1</ScriptName>
+								<ScriptBody>
+                        #=================================================================================
+                        #  Script to execute a task in PowerShell
+                        #=================================================================================
+                        param($Application)				  
+                        #=================================================================================
+                        # Constants section - modify stuff here:
+      
+                        # Assign script name variable for use in event logging
+                        $ScriptName = "WSH.ApplicationRegistry.Set Application Registry.Task.WA.ps1"
+                        #=================================================================================
+      
+                        # Gather script start time
+                        $StartTime = Get-Date
+      
+                        # Gather who the script is running as
+                        $whoami = whoami
+      
+                        #Load the MOMScript API and discovery propertybag
+                        $momapi = New-Object -comObject "Mom.ScriptAPI"
+      
+                        #Log script event that we are starting task
+                        $momapi.LogScriptEvent($ScriptName,6667,0, "Starting script task.  Running as ($whoami)")
+      
+                        # Begin Main Script
+                        #=================================================================================
+                        Write-Host "PowerShell script executed"
+      				  Write-Host "Application: " $Application
+      				  $registryPath = "hklm:\software\wsh"
+      				  if (test-path $registryPath -ea 0) {"WSH Key exists"} else {new-item $registryPath}
+      				  New-ItemProperty -Path $registryPath -Name "Application" -Value $Application -PropertyType string -Force  | Out-Null
+                        #=================================================================================				  
+      
+                        # Log an event for script ending and total execution time.
+                        $EndTime = Get-Date
+                        $ScriptTime = ($EndTime - $StartTime).TotalSeconds
+                        $momapi.LogScriptEvent($ScriptName,6667,0,"`n Script has completed. `n Runtime was ($ScriptTime) seconds.")
+                      </ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>Application</Name>
+										<Value>$Config/Application$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PSWA" />
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.BaseData</OutputType>
+				<InputType>System!System.BaseData</InputType>
+			</WriteActionModuleType>
+			<WriteActionModuleType ID="WSH.ServiceLevelRegistry.Set_ServiceLevel_Registry.Task.WA" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="ServiceLevel" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="ServiceLevel" Selector="$Config/ServiceLevel$" ParameterType="string" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<WriteAction ID="PSWA" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+								<ScriptName>WSH.ServiceLevelRegistry.Set ServiceLevel Registry.Task.WA.ps1</ScriptName>
+								<ScriptBody>
+                        #=================================================================================
+                        #  Script to execute a task in PowerShell
+                        #=================================================================================
+                        param($ServiceLevel)				  
+                        #=================================================================================
+                        # Constants section - modify stuff here:
+      
+                        # Assign script name variable for use in event logging
+                        $ScriptName = "WSH.ServiceLevelRegistry.Set ServiceLevel Registry.Task.WA.ps1"
+                        #=================================================================================
+      
+                        # Gather script start time
+                        $StartTime = Get-Date
+      
+                        # Gather who the script is running as
+                        $whoami = whoami
+      
+                        #Load the MOMScript API and discovery propertybag
+                        $momapi = New-Object -comObject "Mom.ScriptAPI"
+      
+                        #Log script event that we are starting task
+                        $momapi.LogScriptEvent($ScriptName,6667,0, "Starting script task.  Running as ($whoami)")
+      
+                        # Begin Main Script
+                        #=================================================================================
+                        Write-Host "PowerShell script executed"
+      				  Write-Host "ServiceLevel: " $ServiceLevel
+      				  $registryPath = "hklm:\software\wsh"
+      				  if (test-path $registryPath -ea 0) {"WSH Key exists"} else {new-item $registryPath}
+      				  New-ItemProperty -Path $registryPath -Name "ServiceLevel" -Value $ServiceLevel -PropertyType string -Force  | Out-Null
+                        #=================================================================================				  
+      
+                        # Log an event for script ending and total execution time.
+                        $EndTime = Get-Date
+                        $ScriptTime = ($EndTime - $StartTime).TotalSeconds
+                        $momapi.LogScriptEvent($ScriptName,6667,0,"`n Script has completed. `n Runtime was ($ScriptTime) seconds.")
+                      </ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>ServiceLevel</Name>
+										<Value>$Config/ServiceLevel$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PSWA" />
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.BaseData</OutputType>
+				<InputType>System!System.BaseData</InputType>
+			</WriteActionModuleType>
+			<WriteActionModuleType ID="WSH.RegistryValues.GetRegistryValues.Task.WA" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;DisplayName=''&lt;/Previous&gt;&lt;LastModified&gt;2020-12-29 14:41:02Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<WriteAction ID="PSWA" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+								<ScriptName>WSH.RegistryValues.GetRegistryValues.Task.WA.ps1</ScriptName>
+								<ScriptBody>
+                  #=================================================================================
+                  #  Script to execute a task in PowerShell
+                  #=================================================================================
+
+                  #=================================================================================
+                  # Constants section - modify stuff here:
+
+                  # Assign script name variable for use in event logging
+                  $ScriptName = "WSH.RegistryValues.GetRegistryValues.Task.WA.ps1"
+                  #=================================================================================
+
+                  # Gather script start time
+                  $StartTime = Get-Date
+
+                  # Gather who the script is running as
+                  $whoami = whoami
+
+                  #Load the MOMScript API and discovery propertybag
+                  $momapi = New-Object -comObject "Mom.ScriptAPI"
+
+                  #Log script event that we are starting task
+                  $momapi.LogScriptEvent($ScriptName,6667,0, "Starting script task.  Running as ($whoami)")
+
+                  # Begin Main Script
+                  #=================================================================================
+			$registryPath = "hklm:\software\wsh"
+		     	$SG = (Get-ItemProperty -Path $registryPath -Name "SupportGroup").SupportGroup
+			$App = (Get-ItemProperty -Path $registryPath -Name "Application").Application
+			$SL = (Get-ItemProperty -Path $registryPath -Name "ServiceLevel").ServiceLevel
+			$Loc = (Get-ItemProperty -Path $registryPath -Name "Location").Location
+			$HostName = hostname
+			Write-Host "    Host Name: $HostName"
+			Write-Host "Support Group: $SG"
+			Write-Host "  Application: $App"
+			Write-Host "Service Level: $SL"
+			Write-Host "     Location: $loc"
+                  #=================================================================================				  
+
+                  # Log an event for script ending and total execution time.
+                  $EndTime = Get-Date
+                  $ScriptTime = ($EndTime - $StartTime).TotalSeconds
+                  $momapi.LogScriptEvent($ScriptName,6667,0,"`n Script has completed. `n Runtime was ($ScriptTime) seconds.")
+                </ScriptBody>
+								<Parameters></Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PSWA" />
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.BaseData</OutputType>
+				<InputType>System!System.BaseData</InputType>
+			</WriteActionModuleType>
+			<WriteActionModuleType ID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript" Accessibility="Public" Batching="false">
+				<Configuration>
+					<xsd:element maxOccurs="1" minOccurs="1" name="ScriptName" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element maxOccurs="1" minOccurs="1" name="Arguments" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element maxOccurs="1" minOccurs="1" name="ScriptBody" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element maxOccurs="1" minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="Arguments" Selector="$Config/Arguments$" ParameterType="string" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<WriteAction ID="ExecuteScript" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+								<ScriptName>$Config/ScriptName$</ScriptName>
+								<ScriptBody>$Config/ScriptBody$</ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>Arguments</Name>
+										<Value>$Config/Arguments$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="ExecuteScript" />
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<InputType>System!System.BaseData</InputType>
+			</WriteActionModuleType>
+			<WriteActionModuleType ID="WSH.SupportGroupRegistry.Set_Support_Group_Registry.Task.WA" Accessibility="Internal" Batching="false">
+				<Configuration>
+					<xsd:element minOccurs="1" name="SupportGroup" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+					<xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" xmlns:xsd="http://www.w3.org/2001/XMLSchema"></xsd:element>
+				</Configuration>
+				<OverrideableParameters>
+					<OverrideableParameter ID="SupportGroup" Selector="$Config/SupportGroup$" ParameterType="string" />
+					<OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int" />
+				</OverrideableParameters>
+				<ModuleImplementation Isolation="Any">
+					<Composite>
+						<MemberModules>
+							<WriteAction ID="PSWA" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+								<ScriptName>WSH.SupportGroupRegistry.Set Support Group Registry.Task.WA.ps1</ScriptName>
+								<ScriptBody>
+                  #=================================================================================
+                  #  Script to execute a task in PowerShell
+                  #=================================================================================
+                  param($SupportGroup)				  
+                  #=================================================================================
+                  # Constants section - modify stuff here:
+
+                  # Assign script name variable for use in event logging
+                  $ScriptName = "WSH.SupportGroupRegistry.Set Support Group Registry.Task.WA.ps1"
+                  #=================================================================================
+
+                  # Gather script start time
+                  $StartTime = Get-Date
+
+                  # Gather who the script is running as
+                  $whoami = whoami
+
+                  #Load the MOMScript API and discovery propertybag
+                  $momapi = New-Object -comObject "Mom.ScriptAPI"
+
+                  #Log script event that we are starting task
+                  $momapi.LogScriptEvent($ScriptName,6667,0, "Starting script task.  Running as ($whoami)")
+
+                  # Begin Main Script
+                  #=================================================================================
+                  Write-Host "PowerShell script executed"
+				  Write-Host "SupportGroup: " $SupportGroup
+				  $registryPath = "hklm:\software\wsh"
+				  if (test-path $registryPath -ea 0) {"WSH Key exists"} else {new-item $registryPath}
+				  New-ItemProperty -Path $registryPath -Name "SupportGroup" -Value $SupportGroup -PropertyType string -Force  | Out-Null
+                  #=================================================================================				  
+
+                  # Log an event for script ending and total execution time.
+                  $EndTime = Get-Date
+                  $ScriptTime = ($EndTime - $StartTime).TotalSeconds
+                  $momapi.LogScriptEvent($ScriptName,6667,0,"`n Script has completed. `n Runtime was ($ScriptTime) seconds.")
+                </ScriptBody>
+								<Parameters>
+									<Parameter>
+										<Name>SupportGroup</Name>
+										<Value>$Config/SupportGroup$</Value>
+									</Parameter>
+								</Parameters>
+								<TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+							</WriteAction>
+						</MemberModules>
+						<Composition>
+							<Node ID="PSWA" />
+						</Composition>
+					</Composite>
+				</ModuleImplementation>
+				<OutputType>System!System.BaseData</OutputType>
+				<InputType>System!System.BaseData</InputType>
+			</WriteActionModuleType>
+		</ModuleTypes>
+	</TypeDefinitions>
+	<Categories>
+		<Category ID="Cat.Task_WSH_TicektView" Target="Task_WSH_TicektView" Value="System!System.Internal.ManagementPack.ConsoleTasks.Alert" />
+		<Category ID="Cat.Task_WSH_Send_Email" Target="Task_WSH_Send_Email" Value="System!System.Internal.ManagementPack.ConsoleTasks.Alert" />
+		<Category ID="Cat.Task_WSH_AlertID_Display" Target="Task_WSH_AlertID_Display" Value="System!System.Internal.ManagementPack.ConsoleTasks.Alert" />
+		<Category ID="Cat.Task_WSH_CreateIncident" Target="Task_WSH_CreateIncident" Value="System!System.Internal.ManagementPack.ConsoleTasks.Alert" />
+		<Category ID="Cat.Task_WSH_Test" Target="Task_WSH_Test" Value="System!System.Internal.ManagementPack.ConsoleTasks.Alert" />
+		<Category ID="Cat.CustomTasks.CreateEvent" Target="CustomTasks.CreateEvent" Value="System!System.Internal.ManagementPack.ConsoleTasks.MonitoringObject" />
+	</Categories>
+	<Monitoring>
+		<Rules>
+			<Rule ID="WSHTasks.Microsoft.Windows.OperatingSystem.Application.Event_ID.9509.Event_Source.EventCreate.Event.Rule" Comment="&lt;Silect&gt;&lt;Op&gt;Created&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous/&gt;&lt;LastModified&gt;2020-12-29 20:41:02Z&lt;/LastModified&gt;&lt;/Silect&gt;" Enabled="true" Target="Windows!Microsoft.Windows.OperatingSystem" ConfirmDelivery="false" Remotable="true" Priority="Normal" DiscardLevel="100">
+				<Category>EventCollection</Category>
+				<DataSources>
+					<DataSource ID="Microsoft.Windows.EventCollector" TypeID="Windows!Microsoft.Windows.EventCollector">
+						<ComputerName>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/NetworkName$</ComputerName>
+						<LogName>Application</LogName>
+						<AllowProxying>false</AllowProxying>
+						<Expression>
+							<And>
+								<Expression>
+									<RegExExpression>
+										<ValueExpression>
+											<XPathQuery Type="UnsignedInteger">EventDisplayNumber</XPathQuery>
+										</ValueExpression>
+										<Operator>MatchesRegularExpression</Operator>
+										<Pattern>95[0-9]</Pattern>
+									</RegExExpression>
+								</Expression>
+								<Expression>
+									<SimpleExpression>
+										<ValueExpression>
+											<XPathQuery Type="String">PublisherName</XPathQuery>
+										</ValueExpression>
+										<Operator>Equal</Operator>
+										<ValueExpression>
+											<Value Type="String">EventCreate</Value>
+										</ValueExpression>
+									</SimpleExpression>
+								</Expression>
+							</And>
+						</Expression>
+					</DataSource>
+				</DataSources>
+				<WriteActions>
+					<WriteAction ID="Microsoft.SystemCenter.CollectEvent" TypeID="SC!Microsoft.SystemCenter.CollectEvent" />
+					<WriteAction ID="System.Health.GenerateAlert" TypeID="Health!System.Health.GenerateAlert">
+						<Priority>2</Priority>
+						<Severity>0</Severity>
+						<AlertMessageId>$MPElement[Name="WSHTasks.Microsoft.Windows.OperatingSystem.Application.Event_ID.9509.Event_Source.Event_Create.Event.Rule.Alert.Message"]$</AlertMessageId>
+						<AlertParameters>
+							<AlertParameter1>$Data/EventDisplayNumber$</AlertParameter1>
+							<AlertParameter2>$Data/EventSourceName$</AlertParameter2>
+							<AlertParameter3>$Data/Channel$</AlertParameter3>
+							<AlertParameter4>$Data/EventDescription$</AlertParameter4>
+						</AlertParameters>
+					</WriteAction>
+				</WriteActions>
+			</Rule>
+		</Rules>
+		<Tasks>
+			<Task ID="Task_WSH_Alert_Test" Accessibility="Public" Enabled="true" Target="WSHRegistryExtended!WSHRegistryComputer.Class" Timeout="300" Remotable="true" CanSuspend="false" CanCancel="false">
+				<Category>Custom</Category>
+				<WriteAction ID="PA" TypeID="System!System.CommandExecuter">
+					<ApplicationName>C:\Windows\system32\eventcreate.exe</ApplicationName>
+					<WorkingDirectory>C:</WorkingDirectory>
+					<CommandLine>/ID 951 /SO EventCreate /L Application /T WARNING /D "this is a test message for alerting and notifications"</CommandLine>
+					<TimeoutSeconds>15</TimeoutSeconds>
+					<RequireOutput>true</RequireOutput>
+				</WriteAction>
+			</Task>
+			<Task ID="Task_WSH_Test_Event" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Description=This is used for testing by sending an event to the Application log&lt;/Previous&gt;&lt;LastModified&gt;2020-12-16 14:45:02Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="WSHRegistryExtended!WSHRegistryComputer.Class" Timeout="300" Remotable="true" CanSuspend="false" CanCancel="false">
+				<Category>Custom</Category>
+				<WriteAction ID="PA" TypeID="System!System.CommandExecuter">
+					<ApplicationName>c:\windows\system32\eventcreate.exe</ApplicationName>
+					<WorkingDirectory>c:\</WorkingDirectory>
+					<CommandLine>/t warning /id 950 /l application /d "Test message from appl event log  950" /SO EventCreate</CommandLine>
+					<TimeoutSeconds>15</TimeoutSeconds>
+					<RequireOutput>true</RequireOutput>
+				</WriteAction>
+			</Task>
+			<Task ID="WSH.ApplicationRegistry.Set_Application_Registry.Task" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" Timeout="120" Remotable="true">
+				<Category>Custom</Category>
+				<WriteAction ID="PSWA" TypeID="WSH.ApplicationRegistry.Set_Application_Registry.Task.WA">
+					<Application>UNKNOWN</Application>
+					<TimeoutSeconds>60</TimeoutSeconds>
+				</WriteAction>
+			</Task>
+			<Task ID="WSH.LocationRegistry.Set_Location_Registry.Task" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" Timeout="120" Remotable="true">
+				<Category>Custom</Category>
+				<WriteAction ID="PSWA" TypeID="WSH.LocationRegistry.Set_Location_Registry.Task.WA">
+					<Location>UNKNOWN</Location>
+					<TimeoutSeconds>60</TimeoutSeconds>
+				</WriteAction>
+			</Task>
+			<Task ID="WSH.RegistryValues.GetRegistryValues.Task" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;DisplayName=GetRegistryValues Task&lt;/Previous&gt;&lt;LastModified&gt;2020-12-29 14:41:20Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" Timeout="120" Remotable="true">
+				<Category>Custom</Category>
+				<WriteAction ID="PSWA" TypeID="WSH.RegistryValues.GetRegistryValues.Task.WA">
+					<TimeoutSeconds>60</TimeoutSeconds>
+				</WriteAction>
+			</Task>
+			<Task ID="WSH.ServiceLevelRegistry.Set_ServiceLevel_Registry.Task" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" Timeout="120" Remotable="true">
+				<Category>Custom</Category>
+				<WriteAction ID="PSWA" TypeID="WSH.ServiceLevelRegistry.Set_ServiceLevel_Registry.Task.WA">
+					<ServiceLevel>UNKNOWN</ServiceLevel>
+					<TimeoutSeconds>60</TimeoutSeconds>
+				</WriteAction>
+			</Task>
+			<Task ID="WSH.SupportGroupRegistry.Set_Support_Group_Registry.Task" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" Timeout="120" Remotable="true">
+				<Category>Custom</Category>
+				<WriteAction ID="PSWA" TypeID="WSH.SupportGroupRegistry.Set_Support_Group_Registry.Task.WA">
+					<SupportGroup>UNKNOWN</SupportGroup>
+					<TimeoutSeconds>60</TimeoutSeconds>
+				</WriteAction>
+			</Task>
+		</Tasks>
+	</Monitoring>
+	<Presentation>
+		<ConsoleTasks>
+			<ConsoleTask ID="Task_WSH_TicektView" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" RequireOutput="false">
+				<Assembly>Res.Task_WSH_TicektView</Assembly>
+				<Handler>ShellHandler</Handler>
+				<Parameters>
+					<Argument Name="Application">"%ProgramFiles%\Internet Explorer\iexplore.exe"</Argument>
+					<Argument Name="WorkingDirectory">c:\</Argument>
+					<Argument Name="Param0">$CustomField1$</Argument>
+				</Parameters>
+			</ConsoleTask>
+			<ConsoleTask ID="Task_WSH_Send_Email" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" RequireOutput="true">
+				<Assembly>Res.Task_WSH_Send_Email</Assembly>
+				<Handler>ShellHandler</Handler>
+				<Parameters>
+					<Argument Name="Application">%WINDIR%\system32\cmd.exe</Argument>
+					<Argument Name="WorkingDirectory"></Argument>
+					<Argument Name="Param0">/c \\omms1\OM_Scripts\email_alert.cmd   "$Id$" "$Name$" "$MonitoringObjectPath$" "$MonitoringObjectId$" "$Severity$" "$Priority$" "$Category$" "$Owner$" "$CustomField2$"  "$Description$"</Argument>
+				</Parameters>
+			</ConsoleTask>
+			<ConsoleTask ID="Task_WSH_AlertID_Display" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" RequireOutput="true">
+				<Assembly>Res.Task_WSH_AlertID_Display</Assembly>
+				<Handler>ShellHandler</Handler>
+				<Parameters>
+					<Argument Name="Application"> %WINDIR%\system32\cmd.exe</Argument>
+					<Argument Name="WorkingDirectory"></Argument>
+					<Argument Name="Param0">/c echo $Id$</Argument>
+				</Parameters>
+			</ConsoleTask>
+			<ConsoleTask ID="Task_WSH_CreateIncident" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" RequireOutput="true">
+				<Assembly>Res.Task_WSH_CreateIncident</Assembly>
+				<Handler>ShellHandler</Handler>
+				<Parameters>
+					<Argument Name="Application">\\scomms03\scripts\channel\WellspanRemedy\WellspanRemedy.exe</Argument>
+					<Argument Name="WorkingDirectory">\\scomms03\scripts\channel\WellspanRemedy</Argument>
+					<Argument Name="Param0">-Impact MEDIUM -Urgency MEDIUM -Queue "IT Operations" -Category "SCOM" -CI unknown -AlertId "$Id$" -ShortDescr "$Name$" -LongDescr "$Description$"</Argument>
+				</Parameters>
+			</ConsoleTask>
+			<ConsoleTask ID="Task_WSH_Test" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Computer" RequireOutput="true">
+				<Assembly>Res.Task_WSH_Test</Assembly>
+				<Handler>ShellHandler</Handler>
+				<Parameters>
+					<Argument Name="Application"> %WINDIR%\system32\cmd.exe</Argument>
+					<Argument Name="WorkingDirectory"></Argument>
+					<Argument Name="Param0">/c echo  ID:$Id$   RuleID:$RuleID$    Name:$Name$    desc: $Description$</Argument>
+				</Parameters>
+			</ConsoleTask>
+			<ConsoleTask ID="CustomTasks.CreateEvent" Comment="&lt;Silect&gt;&lt;Op&gt;Edited&lt;/Op&gt;&lt;User&gt;YHSMASTER\dsmith14admin&lt;/User&gt;&lt;Previous&gt;Description=Creates a Warning test event&lt;/Previous&gt;&lt;LastModified&gt;2020-12-16 14:44:35Z&lt;/LastModified&gt;&lt;/Silect&gt;" Accessibility="Internal" Enabled="true" Target="System!System.Entity" RequireOutput="true">
+				<Assembly>CustomTasks.CTCreateEventAssembly</Assembly>
+				<Handler>ShellHandler</Handler>
+				<Parameters>
+					<Argument Name="Application">%windir%\system32\windowsPowershell\v1.0\powershell.exe</Argument>
+					<Argument Name="WorkingDirectory"></Argument>
+					<Argument Name="Param0"> -command 
+"
+#Create a custom source;
+New-EventLog -Source 'Task Source Name' -LogName 'Operations Manager';
+#Write the event;
+Write-EventLog -LogName 'Operations Manager' -Source 'Task Source Name' -EntryType Warning -EventId 1010 -Message 'This is a test event created by a Console Task'
+"
+						</Argument>
+				</Parameters>
+			</ConsoleTask>
+		</ConsoleTasks>
+		<StringResources>
+			<StringResource ID="WSHTasks.Microsoft.Windows.OperatingSystem.Application.Event_ID.9509.Event_Source.Event_Create.Event.Rule.Alert.Message" />
+		</StringResources>
+	</Presentation>
+	<LanguagePacks>
+		<LanguagePack ID="ENU" IsDefault="true">
+			<DisplayStrings>
+				<DisplayString ElementID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript">
+					<Name>Run a PowerShell script (DPS)</Name>
+					<Description>Executes a simple PowerShell script that can modify the system.</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript" SubElementID="Arguments">
+					<Name>Arguments</Name>
+					<Description>The arguments passed to the PowerShell script (as a single string).</Description>
+				</DisplayString>
+				<DisplayString ElementID="Community.PowerShellMonitoring.WriteAction.SimplePowerShellScript" SubElementID="TimeoutSeconds">
+					<Name>Timeout (Seconds)</Name>
+					<Description>The number of seconds after which the script is terminated.</Description>
+				</DisplayString>
+				<DisplayString ElementID="CustomTasks.CreateEvent">
+					<Name>DPS Create Test Event via Console Task</Name>
+					<Description>Console Task that Creates a Warning test event</Description>
+				</DisplayString>
+				<DisplayString ElementID="Task_WSH_Alert_Test">
+					<Name>WSH Alert Test</Name>
+					<Description>David smith 8 Feb 2018 - create event in application log</Description>
+				</DisplayString>
+				<DisplayString ElementID="Task_WSH_AlertID_Display">
+					<Name>WSH Alert ID</Name>
+				</DisplayString>
+				<DisplayString ElementID="Task_WSH_CreateIncident">
+					<Name>WSH Create Incident</Name>
+					<Description>This will run the WellspanRemedy.exe to create an Incident in Remedyforce</Description>
+				</DisplayString>
+				<DisplayString ElementID="Task_WSH_Send_Email">
+					<Name>WSH send eMail</Name>
+					<Description>generate and email message for the highlighted Alert and prompt for user name</Description>
+				</DisplayString>
+				<DisplayString ElementID="Task_WSH_Test">
+					<Name>WSH Test</Name>
+				</DisplayString>
+				<DisplayString ElementID="Task_WSH_Test_Event">
+					<Name>DPS Create Test Event Task</Name>
+					<Description>Task used for testing by sending an event to the Application log</Description>
+				</DisplayString>
+				<DisplayString ElementID="Task_WSH_TicektView">
+					<Name>WSH Ticket View</Name>
+					<Description>launch a browser to view the Service Desk ticket link in custom field 1</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ApplicationRegistry.Set_Application_Registry.Task">
+					<Name>Set Application Registry Task</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ApplicationRegistry.Set_Application_Registry.Task.WA">
+					<Name>Application Registry Task</Name>
+					<Description>Task to set registry support grop</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ApplicationRegistry.Set_Application_Registry.Task.WA" SubElementID="Application">
+					<Name>Registry Application subelement Application</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ApplicationRegistry.Set_Application_Registry.Task.WA" SubElementID="TimeoutSeconds">
+					<Name>Registry Application subelement TimeoutSecond</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.LocationRegistry.Set_Location_Registry.Task">
+					<Name>Set Location Registry Task</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.LocationRegistry.Set_Location_Registry.Task.WA">
+					<Name>Locaion Registry Task</Name>
+					<Description>Task to set registry support grop</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.LocationRegistry.Set_Location_Registry.Task.WA" SubElementID="Location">
+					<Name>Registry Location subelement Location</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.LocationRegistry.Set_Location_Registry.Task.WA" SubElementID="TimeoutSeconds">
+					<Name>Registry Location subelement TimeoutSecond</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.RegistryValues.GetRegistryValues.Task">
+					<Name>Get WSH Registry Values Task</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.RegistryValues.GetRegistryValues.Task.WA">
+					<Name>Get WSH Registry Values</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ServiceLevelRegistry.Set_ServiceLevel_Registry.Task">
+					<Name>Set ServiceLevel Registry Task</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ServiceLevelRegistry.Set_ServiceLevel_Registry.Task.WA">
+					<Name>ServiceLevel Registry Task</Name>
+					<Description>Task to set registry support grop</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ServiceLevelRegistry.Set_ServiceLevel_Registry.Task.WA" SubElementID="ServiceLevel">
+					<Name>Registry ServiceLevel subelement ServiceLevel</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.ServiceLevelRegistry.Set_ServiceLevel_Registry.Task.WA" SubElementID="TimeoutSeconds">
+					<Name>Registry ServiceLevel subelement TimeoutSecond</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SupportGroupRegistry.Set_Support_Group_Registry.Task">
+					<Name>Set Support Group Registry Task</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SupportGroupRegistry.Set_Support_Group_Registry.Task.WA">
+					<Name>Support Group Registry Task</Name>
+					<Description>Task to set registry support grop</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SupportGroupRegistry.Set_Support_Group_Registry.Task.WA" SubElementID="SupportGroup">
+					<Name>Registry SupportGroup subelement SupportGroup</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSH.SupportGroupRegistry.Set_Support_Group_Registry.Task.WA" SubElementID="TimeoutSeconds">
+					<Name>Registry SupportGroup subelement TimeoutSecond</Name>
+				</DisplayString>
+				<DisplayString ElementID="WSHTasks">
+					<Name>WSH Tasks </Name>
+					<Description>WSH Tasks</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSHTasks.Microsoft.Windows.OperatingSystem.Application.Event_ID.9509.Event_Source.Event_Create.Event.Rule.Alert.Message">
+					<Name>WSH Application Event 950-959 Source Event Create: Failure</Name>
+					<Description>Event ID {0} from {1} was raised.
+Channel: {2}
+Description: {3}</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSHTasks.Microsoft.Windows.OperatingSystem.Application.Event_ID.9509.Event_Source.EventCreate.Event.Rule">
+					<Name>WSH Application Event 950-959 Source Event Create</Name>
+					<Description>Created by YHSMASTER\dsmith14admin at 2020-12-29 15:32:39 using MP Studio</Description>
+				</DisplayString>
+				<DisplayString ElementID="WSHTasks.Microsoft.Windows.OperatingSystem.Application.Event_ID.9509.Event_Source.EventCreate.Event.Rule" SubElementID="System.Health.GenerateAlert">
+					<Name>Alert</Name>
+				</DisplayString>
+			</DisplayStrings>
+		</LanguagePack>
+	</LanguagePacks>
+	<Resources>
+		<Assembly ID="Res.ConsoleTask.OpenPowerShell" Accessibility="Public" FileName="ConsoleTask.OpenPowerShell" HasNullStream="true" QualifiedName="ConsoleTask.OpenPowerShell" />
+		<Assembly ID="CustomTasks.CTCreateEventAssembly" Accessibility="Public" FileName="Res.CustomTasks.CTCreateEventAssembly" HasNullStream="true" QualifiedName="Res.CustomTasks.CTCreateEventAssembly" />
+		<Assembly ID="Res.Task_WSH_RegistryEntries2" Accessibility="Public" FileName="Task_WSH_RegistryEntries2" HasNullStream="true" QualifiedName="Task_WSH_RegistryEntries2" />
+		<Assembly ID="Res.Task_WSH_TicektView" Accessibility="Public" FileName="Task_WSH_TicektView" HasNullStream="true" QualifiedName="Task_WSH_TicektView" />
+		<Assembly ID="Res.Task_WSH_Send_Email" Accessibility="Public" FileName="Task_WSH_Send_Email" HasNullStream="true" QualifiedName="Task_WSH_Send_Email" />
+		<Assembly ID="Res.Task_WSH_AlertID_Display" Accessibility="Public" FileName="Task_WSH_AlertID_Display" HasNullStream="true" QualifiedName="Task_WSH_AlertID_Display" />
+		<Assembly ID="Res.Task_WSH_CreateIncident" Accessibility="Public" FileName="Task_WSH_CreateIncident" HasNullStream="true" QualifiedName="Task_WSH_CreateIncident" />
+		<Assembly ID="Res.Task_WSH_Test" Accessibility="Public" FileName="Task_WSH_Test" HasNullStream="true" QualifiedName="Task_WSH_Test" />
+		<Assembly ID="Res.ConsoleTaskGeneratedByUI86b03949ebe14d4f9debbfded94d064c" Accessibility="Public" FileName="ConsoleTaskGeneratedByUI86b03949ebe14d4f9debbfded94d064c" HasNullStream="true" QualifiedName="ConsoleTaskGeneratedByUI86b03949ebe14d4f9debbfded94d064c" />
+	</Resources>
+</ManagementPack>
